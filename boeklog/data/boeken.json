@@ -3552,5 +3552,20 @@
     "myRating": 9,
     "id": "f3e2e849-8063-4639-b3b2-5791da6ac505",
     "updatedAt": "2026-11-29T09:02:26.908Z"
+  },
+  {
+    "readDate": "2026-11-29",
+    "title": "The sound of the mountain",
+    "author": "川端康成",
+    "openLibraryKey": "/works/OL2045109W",
+    "publishYear": "1954",
+    "coverURL": "https://covers.openlibrary.org/b/id/6284396-M.jpg",
+    "description": "The anxieties and desires of an old man, Shingo, who lives with his family in a suburb of Tokyo, are shown. He hears \"the sound of the mountain\", the faint rumble in the hills that is a muffled hint of unknown occurrences and a foreboding of death. The affection he feels for his daughter-in-law, the increasing tensions of his relations with his wife, son and daughter are also muffled, yet disturbingly powerful.",
+    "subjects": "Fiction, Japan -- Fiction., Japan, fiction, Fiction, general, Old-age",
+    "numberOfPages": 286,
+    "myReview": null,
+    "myRating": 6,
+    "id": "23a0416f-283e-4181-a9c0-78023d2c7e55",
+    "updatedAt": "2026-11-29T09:32:40.933Z"
   }
 ]
