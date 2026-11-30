@@ -1,6 +1,26 @@
 [
   {
     "location": "bioscoop",
+    "watchDate": "2026-11-30",
+    "title": "Violette",
+    "imdbID": "tt29122074",
+    "year": "2026",
+    "directors": "Jean-Pierre Jeunet",
+    "actors": "Matthias Schoenaerts, Sergio Castellitto, Dominique Pinon",
+    "plot": "The peaceful life of Violette, a cemetery caretaker in a small town in Burgundy, is disrupted when a local police chief's arrival uncovers long-buried secrets, pushing her to confront her past to take another chance on life and love.",
+    "imdbRating": null,
+    "posterURL": "https://m.media-amazon.com/images/M/MV5BZWYxMGI5YzUtYWFkNi00NzMzLTkyOTItOTI1OWViOGZlZWRlXkEyXkFqcGc@._V1_QL75_UY562_CR57,0,380,562_.jpg",
+    "tmdbId": 1421967,
+    "tmdbRating": null,
+    "genres": "Drama",
+    "runtime": "138",
+    "myReview": null,
+    "myRating": 4,
+    "id": "46e0b1e1-0284-4e46-abad-a8b55d967861",
+    "updatedAt": "2026-11-30T21:22:11.457Z"
+  },
+  {
+    "location": "bioscoop",
     "watchDate": "2026-11-25",
     "title": "Time and Water",
     "imdbID": "tt39163015",
