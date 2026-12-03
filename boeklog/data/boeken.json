@@ -3567,5 +3567,20 @@
     "myRating": 5,
     "id": "23a0416f-283e-4181-a9c0-78023d2c7e55",
     "updatedAt": "2026-12-03T19:56:39.790Z"
+  },
+  {
+    "readDate": "2026-12-03",
+    "title": "Drayton and mackenzie",
+    "author": "Alexander Starritt",
+    "openLibraryKey": "/works/OL44594626W",
+    "publishYear": "2025",
+    "coverURL": null,
+    "description": null,
+    "subjects": null,
+    "numberOfPages": 514,
+    "myReview": null,
+    "myRating": 7,
+    "id": "4c4f22fd-ee0d-4a2a-a867-a07b85f3236f",
+    "updatedAt": "2026-12-03T19:58:02.904Z"
   }
 ]
