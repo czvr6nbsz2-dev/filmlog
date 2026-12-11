@@ -1,6 +1,26 @@
 [
   {
     "location": "bioscoop",
+    "watchDate": "2026-12-11",
+    "title": "Behemoth!",
+    "imdbID": "tt36415529",
+    "year": "2026",
+    "directors": "Tony Gilroy",
+    "actors": "Pedro Pascal, Olivia Wilde, Eva Victor",
+    "plot": "Follows a musician from a family of musicians who returns to Los Angeles. A love letter to the music of the movies and the people who make it.",
+    "imdbRating": null,
+    "posterURL": "https://m.media-amazon.com/images/M/MV5BZTU1YWQ5MzItNTQ0NC00ZThkLTlmNDAtOWFmY2JkMTNjNWRjXkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
+    "tmdbId": 1452168,
+    "tmdbRating": "7.2",
+    "genres": "Muziek, Drama",
+    "runtime": "126",
+    "myReview": null,
+    "myRating": 7,
+    "id": "0e5315e2-a6e7-4b2c-87f2-0f25dd385da9",
+    "updatedAt": "2026-12-11T21:11:52.550Z"
+  },
+  {
+    "location": "bioscoop",
     "watchDate": "2026-11-30",
     "title": "Violette",
     "imdbID": "tt29122074",
