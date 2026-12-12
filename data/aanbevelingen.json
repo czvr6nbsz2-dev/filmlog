@@ -1,0 +1,82 @@
+{
+  "bijgewerkt": "2026-12-12",
+  "lijsten": [
+    {
+      "titel": "Tien filmtips",
+      "datum": "2026-12-12",
+      "toelichting": "Op basis van je hoogst beoordeelde films: sociaal realisme, documentaires over echte mensen en conflicten, en ingetogen karakterdrama's.",
+      "items": [
+        {
+          "title": "Deux jours, une nuit",
+          "director": "Jean-Pierre en Luc Dardenne",
+          "year": "2014",
+          "genre": "Drama",
+          "why": "Eén weekend om collega's over te halen hun bonus op te geven: dezelfde morele druk van werk en bestaanszekerheid als Late Shift en Sorry We Missed You."
+        },
+        {
+          "title": "I, Daniel Blake",
+          "director": "Ken Loach",
+          "year": "2016",
+          "genre": "Drama",
+          "why": "Loach op zijn scherpst over een man die vastloopt in het systeem; de logische volgende na Sorry We Missed You (9)."
+        },
+        {
+          "title": "No Other Land",
+          "director": "Basel Adra, Yuval Abraham, Hamdan Ballal, Rachel Szor",
+          "year": "2024",
+          "genre": "Documentaire",
+          "why": "Van hetzelfde team als Naza (9): een Palestijns-Israëlisch duo legt de sloop van Masafer Yatta van dichtbij vast."
+        },
+        {
+          "title": "For Sama",
+          "director": "Waad al-Kateab, Edward Watts",
+          "year": "2019",
+          "genre": "Documentaire",
+          "why": "Een moeder filmt vijf jaar Aleppo voor haar dochter; even onontkoombaar als 20 Days in Mariupol."
+        },
+        {
+          "title": "Collective (Colectiv)",
+          "director": "Alexander Nanau",
+          "year": "2019",
+          "genre": "Documentaire",
+          "why": "Journalisten ontrafelen corruptie in de Roemeense zorg na een brand; Spotlight als echte documentaire."
+        },
+        {
+          "title": "Capharnaüm",
+          "director": "Nadine Labaki",
+          "year": "2018",
+          "genre": "Drama",
+          "why": "Een twaalfjarige jongen klaagt zijn ouders aan; rauw sociaal drama met niet-professionele spelers, dicht bij Hind Rajab en Les enfants vont bien."
+        },
+        {
+          "title": "Ida",
+          "director": "Paweł Pawlikowski",
+          "year": "2013",
+          "genre": "Drama, Historisch",
+          "why": "Je gaf Cold War en Fatherland allebei een 8; dit is zijn sterkste: sober, zwart-wit, over schuld en identiteit in naoorlogs Polen."
+        },
+        {
+          "title": "Drive My Car",
+          "director": "Ryûsuke Hamaguchi",
+          "year": "2021",
+          "genre": "Drama",
+          "why": "All of a Sudden kreeg een 9; dit is Hamaguchi's meesterwerk over rouw en wat mensen niet tegen elkaar zeggen. Lang, maar nooit traag."
+        },
+        {
+          "title": "Close",
+          "director": "Lukas Dhont",
+          "year": "2022",
+          "genre": "Drama",
+          "why": "Coward kreeg een 8; Close is Dhonts eerdere film over een jongensvriendschap die breekt, ingetogen en hard."
+        },
+        {
+          "title": "Incendies",
+          "director": "Denis Villeneuve",
+          "year": "2010",
+          "genre": "Drama, Oorlog",
+          "why": "Een tweeling reconstrueert het verleden van hun moeder in de Libanese burgeroorlog; groot moreel drama met een plot dat blijft hangen."
+        }
+      ]
+    }
+  ]
+}
