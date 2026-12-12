@@ -1,4 +1,4 @@
-const CACHE_NAME = 'filmlog-v13';
+const CACHE_NAME = 'filmlog-v14';
 const STATIC_ASSETS = [
     './',
     './index.html',

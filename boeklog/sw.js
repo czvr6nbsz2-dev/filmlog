@@ -1,4 +1,4 @@
-const CACHE_NAME = 'boeklog-v14';
+const CACHE_NAME = 'boeklog-v15';
 const ASSETS = [
     './',
     './index.html',
@@ -14,7 +14,7 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (e) => {
-    console.log('[SW] Installing v14...');
+    console.log('[SW] Installing v15...');
     e.waitUntil(
         caches.open(CACHE_NAME).then(cache => {
             console.log('[SW] Cache opened, adding assets');

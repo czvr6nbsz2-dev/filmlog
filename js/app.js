@@ -4,7 +4,7 @@ import { fetchTmdbByImdbId, searchTmdb, fetchTmdbResultDetail, enrichFilmTmdb } 
 import { syncToGitHub, isSyncEnabled } from './github-sync.js';
 import { generatePDF } from './pdf.js';
 import { parseCSV } from './csv.js';
-import { isApiKeyConfigured, generateRecommendations } from './recommendations.js';
+import { loadRecommendations } from './recommendations.js';
 
 // ---- State ----
 let films = [];
@@ -578,14 +578,6 @@ function openSettings() {
     if (getSetting('importCompleted')) {
         csvSection.innerHTML = '<h3>CSV Import</h3><p style="color:var(--green)">✓ Import voltooid</p>';
     }
-    // Anthropic key status
-    const hasAnthropicKey = isApiKeyConfigured();
-    $('#settings-anthropic-key').value = '';
-    const status = $('#anthropic-status');
-    status.textContent = hasAnthropicKey ? 'Sleutel ingesteld' : '';
-    status.className = hasAnthropicKey ? 'hint anthropic-status success' : 'hint';
-    $('#btn-recommendations').disabled = !hasAnthropicKey || !films.length;
-
     // GitHub token status
     $('#settings-github-token').value = '';
     const syncStatus = $('#github-sync-status');
@@ -740,53 +732,10 @@ function initEventListeners() {
         if (e.target.files[0]) handleCSVImport(e.target.files[0]);
     });
 
-    // Settings: Anthropic API key
-    const anthropicKeyInput = $('#settings-anthropic-key');
-    const anthropicStatus = $('#anthropic-status');
-    const recBtn = $('#btn-recommendations');
-
-    $('#btn-save-anthropic-key').addEventListener('click', () => {
-        const key = anthropicKeyInput.value.trim();
-        localStorage.setItem('filmlog_anthropic_token', key);
-        if (key) {
-            anthropicStatus.textContent = 'Sleutel opgeslagen';
-            anthropicStatus.className = 'hint anthropic-status success';
-            recBtn.disabled = !films.length;
-        } else {
-            anthropicStatus.textContent = 'Sleutel verwijderd';
-            anthropicStatus.className = 'hint anthropic-status error';
-            recBtn.disabled = true;
-        }
-        anthropicKeyInput.value = '';
-    });
-
-    // Recommendations
-    recBtn.addEventListener('click', () => {
+    // Recommendations (gemaakt door Claude, alleen tonen)
+    $('#btn-recommendations').addEventListener('click', () => {
         settingsModal.hidden = true;
-        $('#recommendation-mode-modal').hidden = false;
-    });
-
-    $('#btn-mode-yolo').addEventListener('click', () => {
-        $('#recommendation-mode-modal').hidden = true;
-        generateAndShowRecommendations('yolo');
-    });
-
-    $('#btn-mode-theme').addEventListener('click', () => {
-        $('#recommendation-mode-modal').hidden = true;
-        $('#theme-text-input').value = '';
-        $('#btn-generate-theme').disabled = true;
-        $('#theme-input-modal').hidden = false;
-    });
-
-    $('#theme-text-input').addEventListener('input', (e) => {
-        $('#btn-generate-theme').disabled = !e.target.value.trim();
-    });
-
-    $('#btn-generate-theme').addEventListener('click', () => {
-        const theme = $('#theme-text-input').value.trim();
-        if (!theme) return;
-        $('#theme-input-modal').hidden = true;
-        generateAndShowRecommendations('theme', theme);
+        showRecommendations();
     });
 
     // Settings: GitHub token
@@ -845,19 +794,31 @@ function initEventListeners() {
 }
 
 // ---- Recommendations ----
-async function generateAndShowRecommendations(mode, theme = null) {
+async function showRecommendations() {
     const modal = $('#recommendations-modal');
     const content = $('#recommendations-content');
-    const title = $('#recommendations-title');
-
-    title.textContent = 'Aanbevelingen';
-    content.innerHTML = '<div class="loading"><div class="spinner"></div><p>Films worden gegenereerd...</p></div>';
+    $('#recommendations-title').textContent = 'Aanbevelingen';
+    content.innerHTML = '<div class="loading"><div class="spinner"></div><p>Aanbevelingen ophalen...</p></div>';
     modal.hidden = false;
 
     try {
-        const recommendations = await generateRecommendations(films, mode, theme);
-        title.textContent = mode === 'theme' ? `Aanbevelingen: ${theme}` : 'Aanbevelingen';
-        renderRecommendations(content, recommendations);
+        const { lijsten } = await loadRecommendations();
+        if (!lijsten.length) {
+            content.innerHTML = '<p class="hint" style="padding:16px">Nog geen aanbevelingen. Vraag Claude in je project "Filmlog" om filmtips; ze verschijnen dan hier.</p>';
+            return;
+        }
+        content.innerHTML = '';
+        lijsten.forEach(lijst => {
+            const head = document.createElement('div');
+            head.className = 'rec-list-head';
+            const datum = lijst.datum ? ` <span class="hint">· ${esc(formatDate(lijst.datum))}</span>` : '';
+            head.innerHTML = `<h3>${esc(lijst.titel || 'Aanbevelingen')}${datum}</h3>` +
+                (lijst.toelichting ? `<p class="hint">${esc(lijst.toelichting)}</p>` : '');
+            content.appendChild(head);
+            const box = document.createElement('div');
+            renderRecommendations(box, lijst.items || []);
+            content.appendChild(box);
+        });
     } catch (err) {
         content.innerHTML = `<p style="color:var(--red);padding:16px">Fout: ${esc(err.message)}</p>`;
     }
@@ -873,9 +834,9 @@ function renderRecommendations(container, recommendations) {
             <span class="rec-number">${i + 1}</span>
             <div class="rec-content">
                 <div class="rec-title">${esc(rec.title)}${yearStr}</div>
-                <div class="rec-director">${esc(rec.director)}</div>
+                ${rec.director ? `<div class="rec-director">${esc(rec.director)}</div>` : ''}
                 <div class="rec-why">${esc(rec.why)}</div>
-                <span class="rec-genre">${esc(rec.genre)}</span>
+                ${rec.genre ? `<span class="rec-genre">${esc(rec.genre)}</span>` : ''}
             </div>
         `;
         container.appendChild(item);

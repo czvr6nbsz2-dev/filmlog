@@ -1,0 +1,82 @@
+{
+  "bijgewerkt": "2026-12-12",
+  "lijsten": [
+    {
+      "titel": "Tien boektips",
+      "datum": "2026-12-12",
+      "toelichting": "Op basis van je hoogst gewaardeerde boeken: Mercier, Coetzee, Ardern, De tolk van Kabul, O'Gieblyn en literaire reportage.",
+      "items": [
+        {
+          "title": "Gloed",
+          "author": "Sándor Márai",
+          "year": "1942",
+          "genre": "Literaire roman",
+          "why": "Twee oude vrienden en één nacht van afrekening; dezelfde bedachtzame, existentiële toon als Nachttrein naar Lissabon (10)."
+        },
+        {
+          "title": "Stoner",
+          "author": "John Williams",
+          "year": "1965",
+          "genre": "Literaire roman",
+          "why": "Een onopvallend leven, met grote precisie verteld; een stille klassieker over werk, trouw en teleurstelling."
+        },
+        {
+          "title": "De belofte",
+          "author": "Damon Galgut",
+          "year": "2021",
+          "genre": "Literaire roman",
+          "why": "Een Zuid-Afrikaanse familie over veertig jaar en één niet ingeloste belofte; sluit aan op In ongenade van Coetzee (8)."
+        },
+        {
+          "title": "Kairos",
+          "author": "Jenny Erpenbeck",
+          "year": "2021",
+          "genre": "Literaire roman",
+          "why": "Een liefde die meebeweegt met de val van de DDR; persoonlijk en politiek tegelijk."
+        },
+        {
+          "title": "Empire of Pain",
+          "author": "Patrick Radden Keefe",
+          "year": "2021",
+          "genre": "Reportage",
+          "why": "Na Say Nothing: Keefe over de familie Sackler en de opioïdencrisis, over macht, geld en verantwoordelijkheid ontwijken."
+        },
+        {
+          "title": "De oorlog heeft geen vrouwengezicht",
+          "author": "Svetlana Alexijevitsj",
+          "year": "1985",
+          "genre": "Non-fictie, geschiedenis",
+          "why": "Je las Het einde van de rode mens; dit is haar eerste koor van stemmen: Sovjetvrouwen aan het front."
+        },
+        {
+          "title": "Bloedlanden",
+          "author": "Timothy Snyder",
+          "year": "2010",
+          "genre": "Geschiedenis",
+          "why": "Na Over vrijheid: Snyders hoofdwerk over Oost-Europa tussen Hitler en Stalin, scherp en goed onderbouwd."
+        },
+        {
+          "title": "Do No Harm",
+          "author": "Henry Marsh",
+          "year": "2014",
+          "genre": "Memoir, geneeskunde",
+          "why": "Een neurochirurg over fouten, twijfel en sterfelijkheid; voor wie Being Mortal van Gawande waardeerde."
+        },
+        {
+          "title": "Is a River Alive?",
+          "author": "Robert Macfarlane",
+          "year": "2025",
+          "genre": "Natuur, essay",
+          "why": "Je las Underland en The Old Ways; zijn nieuwste gaat over rivieren als levende wezens en hun rechten."
+        },
+        {
+          "title": "Slow Horses",
+          "author": "Mick Herron",
+          "year": "2010",
+          "genre": "Spionagethriller",
+          "why": "Voor de le Carré-lezer in je: afgeschreven MI5-agenten, droog humoristisch en strak geplot."
+        }
+      ]
+    }
+  ]
+}

@@ -24,6 +24,10 @@ Voer de sleutel in bij de eerste keer openen, of later via Instellingen.
 - JSON backup/restore
 - Werkt offline (PWA)
 
+## Aanbevelingen en smaakduiding
+
+De app roept zelf geen AI aan en heeft geen Anthropic-sleutel nodig. Vraag in het Claude-project "Filmlog" om filmtips, tips rond een thema of een smaakduiding. Claude leest `data/films.json`, schrijft het resultaat naar `data/aanbevelingen.json` of `data/smaakduiding.json`, en de app toont dat. BoekLog werkt hetzelfde met `boeklog/data/aanbevelingen.json`.
+
 ## CSV formaat
 
 ```csv
