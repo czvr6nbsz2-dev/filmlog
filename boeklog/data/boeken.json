@@ -3581,5 +3581,20 @@
     "myRating": 6,
     "id": "908099de-6412-458f-983f-46627f7d1756",
     "updatedAt": "2026-12-13T08:01:31.401Z"
+  },
+  {
+    "readDate": "2026-12-13",
+    "title": "The splendid and the vile",
+    "author": "Erik larson",
+    "openLibraryKey": "/works/OL20651950W",
+    "publishYear": "2020",
+    "coverURL": "https://covers.openlibrary.org/b/id/9293917-M.jpg",
+    "description": "On Winston Churchill’s first day as prime minister, Adolf Hitler invaded Holland and Belgium. Poland and Czechoslovakia had already fallen, and the Dunkirk evacuation was just two weeks away. For the next twelve months, Hitler would wage a relentless bombing campaign, killing 45,000 Britons. It was up to Churchill to hold his country together and persuade President Franklin Roosevelt that Britain was a worthy ally—and willing to fight to the end.",
+    "subjects": "Churchill, winston, 1874-1965, Prime ministers, great britain, World war, 1939-1945, great britain, World war, 1939-1945, campaigns, World war, 1939-1945, social aspects",
+    "numberOfPages": 608,
+    "myReview": null,
+    "myRating": null,
+    "id": "190ba14f-adae-40b4-bdf2-2d48db9306c6",
+    "updatedAt": "2026-12-13T14:39:29.738Z"
   }
 ]
