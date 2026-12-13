@@ -3566,5 +3566,20 @@
     "myRating": 8,
     "id": "4c4f22fd-ee0d-4a2a-a867-a07b85f3236f",
     "updatedAt": "2026-12-13T07:59:54.773Z"
+  },
+  {
+    "readDate": "2026-12-13",
+    "title": "Staring at the sun",
+    "author": "Irvin yalom",
+    "openLibraryKey": "/works/OL2680428W",
+    "publishYear": "2008",
+    "coverURL": "https://covers.openlibrary.org/b/id/2630346-M.jpg",
+    "description": "The father of \"existential psychotherapy\" demonstrates that the fear of death can prompt an awakening to life and a realization that our connections to others and our influence on those around us are vital to our growth. Yalom also offers instructions for therapists seeking to help their patients overcome death anxiety.",
+    "subjects": "Death, Psychological aspects, Psychological aspects of Death, Death -- Psychological aspects., Death, psychological aspects",
+    "numberOfPages": 313,
+    "myReview": null,
+    "myRating": 6,
+    "id": "908099de-6412-458f-983f-46627f7d1756",
+    "updatedAt": "2026-12-13T08:01:31.401Z"
   }
 ]
