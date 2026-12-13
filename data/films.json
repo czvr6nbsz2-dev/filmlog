@@ -1,6 +1,26 @@
 [
   {
     "location": "bioscoop",
+    "watchDate": "2026-12-13",
+    "title": "Untitled Jesse Eisenberg Musical Comedy",
+    "imdbID": "tt34718200",
+    "year": "2026",
+    "directors": "Jesse Eisenberg",
+    "actors": "Cara Buono, Julianne Moore, Paul Giamatti",
+    "plot": "A shy woman unexpectedly cast in a local musical production loses herself in the role under the spell of the strong-willed director, immersing herself in the high-stakes world of community theater.",
+    "imdbRating": null,
+    "posterURL": "https://image.tmdb.org/t/p/w500/F87spFMuLdfKlws3lVpH84vvMf.jpg",
+    "tmdbId": 1391239,
+    "tmdbRating": "6.1",
+    "genres": "Muziek, Komedie, Drama",
+    "runtime": "105",
+    "myReview": null,
+    "myRating": 6,
+    "id": "2c65ddbf-4c3f-44f3-ad0e-e62442c33cf6",
+    "updatedAt": "2026-12-13T12:20:56.598Z"
+  },
+  {
+    "location": "bioscoop",
     "watchDate": "2026-12-11",
     "title": "Behemoth!",
     "imdbID": "tt36415529",
