@@ -426,6 +426,40 @@ textarea { resize: vertical; }
 
 .btn-secondary:active { background: var(--bg); }
 
+.btn-scan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.scan-divider {
+    position: relative;
+    text-align: center;
+    margin: 16px 0;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.scan-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--border);
+}
+
+.scan-divider span {
+    position: relative;
+    padding: 0 10px;
+    background: var(--bg);
+}
+
 .btn-text {
     background: none;
     border: none;

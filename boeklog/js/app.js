@@ -4,6 +4,7 @@ import { isSyncEnabled, syncAll } from './github.js';
 import { generatePDF } from './pdf.js';
 import { parseCSV, exportCSV } from './csv.js';
 import { isApiKeyConfigured, generateRecommendations } from './recommendations.js';
+import { recognizeBookCover } from './vision.js';
 
 // ---- State ----
 let books = [];
@@ -165,9 +166,40 @@ function openAddModal() {
     $('#review-input').value = '';
     $$('.rating-dot').forEach(b => b.classList.remove('active'));
     $('#btn-search').disabled = true;
+    $('#cover-file').value = '';
 
     showStep('add-step-input');
     addModal.hidden = false;
+}
+
+async function doCoverScan(file) {
+    if (!file) return;
+
+    currentBook.readDate = $('#book-date-input').value || today();
+
+    showStep('add-step-loading');
+    $('#loading-text').textContent = 'Kaft herkennen...';
+
+    let recognized;
+    try {
+        recognized = await recognizeBookCover(file);
+    } catch (err) {
+        alert(`Kaft herkennen mislukt: ${err.message}`);
+        showStep('add-step-input');
+        return;
+    }
+
+    // Prefill the fields so the user can tweak them if they go back, then run
+    // the normal Open Library search/confirm flow.
+    $('#book-title-input').value = recognized.title || '';
+    $('#book-author-input').value = recognized.author || '';
+    updateSearchBtnState();
+    await doSearch();
+}
+
+function updateSearchBtnState() {
+    const hasInput = $('#book-title-input').value.trim() || $('#book-author-input').value.trim();
+    $('#btn-search').disabled = !hasInput;
 }
 
 function showStep(stepId) {
@@ -546,6 +578,21 @@ function initEventListeners() {
     });
     authorInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && !searchBtn.disabled) doSearch();
+    });
+
+    // Scan cover -> recognise with Claude vision, then search
+    const coverFile = $('#cover-file');
+    $('#btn-scan-cover').addEventListener('click', () => {
+        if (!isApiKeyConfigured()) {
+            alert('Stel eerst je Anthropic API-sleutel in bij Instellingen om kaften te kunnen scannen.');
+            return;
+        }
+        coverFile.click();
+    });
+    coverFile.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        coverFile.value = ''; // allow re-selecting the same file
+        if (file) doCoverScan(file);
     });
 
     // Search & save
