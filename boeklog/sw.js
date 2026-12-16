@@ -1,66 +1,42 @@
-const CACHE_NAME = 'boeklog-v17';
-const ASSETS = [
-    './',
-    './index.html',
-    './style.css',
-    './js/app.js',
-    './js/db.js',
-    './js/openlibrary.js',
-    './js/github.js',
-    './js/pdf.js',
-    './js/csv.js',
-    './js/recommendations.js',
-    './js/vision.js',
-    './js/barcode.js',
-    './manifest.json',
-];
+/**
+ * Self-destructing service worker.
+ *
+ * The app no longer uses a service worker: app.js unregisters any that exist
+ * and clears their caches on startup, to avoid iOS Safari cache-staleness bugs
+ * that kept serving an old app shell. Nothing registers this file anymore.
+ *
+ * It exists only as a recovery path: a browser that still has an OLD caching
+ * service worker registered will, on its next update check, fetch this script,
+ * install it, wipe every cache, unregister itself, and reload open tabs — so a
+ * stuck, stale install heals itself instead of needing a manual cache clear.
+ */
 
-self.addEventListener('install', (e) => {
-    console.log('[SW] Installing v17...');
-    e.waitUntil(
-        caches.open(CACHE_NAME).then(cache => {
-            console.log('[SW] Cache opened, adding assets');
-            return cache.addAll(ASSETS);
-        })
-    );
+self.addEventListener('install', () => {
     self.skipWaiting();
 });
 
-self.addEventListener('activate', (e) => {
-    console.log('[SW] Activating v17...');
-    e.waitUntil(
-        caches.keys().then(keys => {
-            console.log('[SW] Found caches:', keys);
-            return Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => {
-                console.log('[SW] Deleting old cache:', k);
-                return caches.delete(k);
-            }));
-        })
-    );
-    self.clients.claim();
+self.addEventListener('activate', (event) => {
+    event.waitUntil((async () => {
+        try {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((key) => caches.delete(key)));
+        } catch (_) { /* ignore */ }
+
+        try {
+            await self.registration.unregister();
+        } catch (_) { /* ignore */ }
+
+        // Reload any open windows so they load fresh from the network.
+        try {
+            const clients = await self.clients.matchAll({ type: 'window' });
+            for (const client of clients) {
+                client.navigate(client.url);
+            }
+        } catch (_) { /* ignore */ }
+    })());
 });
 
-self.addEventListener('fetch', (e) => {
-    const url = e.request.url;
-    const isLocal = url.includes(self.location.origin);
-
-    if (isLocal) {
-        // Local assets: network-first, so code fixes land immediately.
-        // Falls back to the cache when offline. Successful responses are
-        // written back to the cache to keep the offline copy fresh.
-        e.respondWith(
-            fetch(e.request)
-                .then(response => {
-                    if (response && response.ok && e.request.method === 'GET') {
-                        const copy = response.clone();
-                        caches.open(CACHE_NAME).then(cache => cache.put(e.request, copy));
-                    }
-                    return response;
-                })
-                .catch(() => caches.match(e.request))
-        );
-    } else {
-        // External requests (e.g. Open Library, covers): pass through directly.
-        e.respondWith(fetch(e.request));
-    }
+// While briefly alive, never serve from cache — always go to the network.
+self.addEventListener('fetch', (event) => {
+    event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
 });
