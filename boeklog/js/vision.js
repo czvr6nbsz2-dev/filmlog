@@ -16,7 +16,7 @@ export function isApiKeyConfigured() {
  * its media type. Keeps the request small and fast; cover text stays readable
  * well below the API's resolution cap.
  */
-async function fileToScaledBase64(file, maxEdge = 1200) {
+async function fileToScaledBase64(file, maxEdge = 1568) {
     const bitmap = await createImageBitmap(file);
     try {
         const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
@@ -68,12 +68,13 @@ export async function recognizeBookCover(file) {
 
     const { data, mediaType } = await fileToScaledBase64(file);
 
-    const systemPrompt = `Je identificeert een boek op basis van een foto van de voorkant (kaft).
-Antwoord UITSLUITEND met een JSON-object: {"title": "...", "author": "..."}.
-- title: de hoofdtitel zoals op de kaft gedrukt, zonder reclameteksten.
+    const systemPrompt = `Je identificeert een boek op basis van een foto. Dit kan de voorkant (kaft) zijn of de achterkant met de streepjescode/ISBN.
+Antwoord UITSLUITEND met een JSON-object: {"title": "...", "author": "...", "isbn": "..."}.
+- title: de hoofdtitel zoals gedrukt, zonder reclameteksten.
 - author: de naam van de auteur.
+- isbn: als er een streepjescode of ISBN zichtbaar is, geef de cijfers (10 of 13 cijfers, zonder streepjes of spaties, de "978"/"979"-code onder de streepjescode). Anders een lege string.
 Negeer taglines zoals "A NOVEL", recensiecitaten, "AUTHOR OF ...", uitgever- en serienamen.
-Als je de titel of auteur niet kunt lezen, gebruik een lege string voor dat veld.`;
+Als je een veld niet kunt lezen, gebruik een lege string voor dat veld.`;
 
     let response;
     try {
@@ -126,10 +127,11 @@ Als je de titel of auteur niet kunt lezen, gebruik een lege string voor dat veld
     const parsed = parseBookJson(extractText(await response.json()));
     const title = String(parsed.title || '').trim();
     const author = String(parsed.author || '').trim();
+    const isbn = String(parsed.isbn || '').replace(/[^0-9Xx]/g, '').toUpperCase();
 
-    if (!title && !author) {
-        throw new Error('Geen titel of auteur herkend op de kaft.');
+    if (!title && !author && !isbn) {
+        throw new Error('Geen titel, auteur of ISBN herkend op de foto.');
     }
 
-    return { title, author };
+    return { title, author, isbn };
 }

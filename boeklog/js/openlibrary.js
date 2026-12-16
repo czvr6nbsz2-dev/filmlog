@@ -161,6 +161,41 @@ export async function searchBooks(title, author) {
     return results.slice(0, 6);
 }
 
+/**
+ * Exact lookup by ISBN (10 or 13 digits). Returns [] when nothing matches so
+ * the caller can fall back to a title/author search. Never throws for an empty
+ * result — only a hard network failure propagates.
+ */
+export async function searchByISBN(isbn) {
+    isbn = String(isbn || '').replace(/[^0-9Xx]/g, '').toUpperCase();
+    if (isbn.length !== 10 && isbn.length !== 13) return [];
+
+    // Google Books gives a reliable ISBN lookup with full metadata inline.
+    try {
+        const params = new URLSearchParams({ q: `isbn:${isbn}`, maxResults: '5', country: 'NL' });
+        const res = await fetch(`${GB_SEARCH_URL}?${params}`);
+        if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.items) && data.items.length) {
+                const mapped = data.items.map(mapGoogleVolume).filter(book => book.title);
+                if (mapped.length) return mapped;
+            }
+        }
+    } catch {
+        // Fall through to Open Library.
+    }
+
+    // Open Library ISBN search as a fallback.
+    try {
+        const docs = await olRunSearch(new URLSearchParams({ isbn }));
+        if (docs.length) return docs.map(mapOpenLibraryDoc);
+    } catch {
+        // Ignore — return empty below.
+    }
+
+    return [];
+}
+
 export async function fetchWorkDetail(workKey) {
     // workKey is like "/works/OL123W"
     const res = await fetch(`https://openlibrary.org${workKey}.json`);

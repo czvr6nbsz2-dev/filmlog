@@ -1,4 +1,4 @@
-const CACHE_NAME = 'boeklog-v16';
+const CACHE_NAME = 'boeklog-v17';
 const ASSETS = [
     './',
     './index.html',
@@ -11,11 +11,12 @@ const ASSETS = [
     './js/csv.js',
     './js/recommendations.js',
     './js/vision.js',
+    './js/barcode.js',
     './manifest.json',
 ];
 
 self.addEventListener('install', (e) => {
-    console.log('[SW] Installing v16...');
+    console.log('[SW] Installing v17...');
     e.waitUntil(
         caches.open(CACHE_NAME).then(cache => {
             console.log('[SW] Cache opened, adding assets');
@@ -26,7 +27,7 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-    console.log('[SW] Activating v16...');
+    console.log('[SW] Activating v17...');
     e.waitUntil(
         caches.keys().then(keys => {
             console.log('[SW] Found caches:', keys);

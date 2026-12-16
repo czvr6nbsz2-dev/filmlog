@@ -1,10 +1,11 @@
 import { getAllBooks, getAllBooksIncludingDeleted, saveBook, deleteBook, softDeleteBook, saveMany, getSetting, setSetting, exportAll, importAll, replaceAll } from './db.js';
-import { searchBooks, getFullBookDetail, enrichBook } from './openlibrary.js';
+import { searchBooks, searchByISBN, getFullBookDetail, enrichBook } from './openlibrary.js';
 import { isSyncEnabled, syncAll } from './github.js';
 import { generatePDF } from './pdf.js';
 import { parseCSV, exportCSV } from './csv.js';
 import { isApiKeyConfigured, generateRecommendations } from './recommendations.js';
 import { recognizeBookCover } from './vision.js';
+import { detectIsbnFromFile } from './barcode.js';
 
 // ---- State ----
 let books = [];
@@ -178,23 +179,69 @@ async function doCoverScan(file) {
     currentBook.readDate = $('#book-date-input').value || today();
 
     showStep('add-step-loading');
-    $('#loading-text').textContent = 'Kaft herkennen...';
+    $('#loading-text').textContent = 'Boek herkennen...';
 
-    let recognized;
+    // 1. Fast, local barcode read where the browser supports it (Android/Chrome).
+    let isbn = null;
     try {
-        recognized = await recognizeBookCover(file);
-    } catch (err) {
-        alert(`Kaft herkennen mislukt: ${err.message}`);
-        showStep('add-step-input');
-        return;
+        isbn = await detectIsbnFromFile(file);
+    } catch { /* ignore, fall back to vision */ }
+
+    // 2. No barcode read locally -> ask Claude vision to read the photo
+    //    (cover text + any visible ISBN). Also our only path on iOS Safari.
+    let recognized = null;
+    const runVision = async () => {
+        if (!recognized) recognized = await recognizeBookCover(file);
+        return recognized;
+    };
+
+    if (!isbn) {
+        try {
+            await runVision();
+        } catch (err) {
+            alert(`Herkennen mislukt: ${err.message}`);
+            showStep('add-step-input');
+            return;
+        }
+        isbn = recognized.isbn || null;
     }
 
-    // Prefill the fields so the user can tweak them if they go back, then run
-    // the normal Open Library search/confirm flow.
-    $('#book-title-input').value = recognized.title || '';
-    $('#book-author-input').value = recognized.author || '';
+    // 3. Exact lookup by ISBN when we have one.
+    if (isbn) {
+        $('#loading-text').textContent = 'Boek opzoeken (ISBN)...';
+        try {
+            const results = await searchByISBN(isbn);
+            if (results.length === 1) {
+                await selectSearchResult(results[0]);
+                return;
+            }
+            if (results.length > 1) {
+                renderSearchResults(results);
+                showStep('add-step-results');
+                return;
+            }
+        } catch { /* fall through to title/author search */ }
+    }
+
+    // 4. Fall back to a title/author search. Run vision now if we only had a
+    //    barcode and the ISBN lookup came up empty.
+    if (!recognized) {
+        try {
+            await runVision();
+        } catch { /* handled below */ }
+    }
+    if (recognized) {
+        $('#book-title-input').value = recognized.title || '';
+        $('#book-author-input').value = recognized.author || '';
+    }
     updateSearchBtnState();
-    await doSearch();
+
+    if ($('#book-title-input').value.trim() || $('#book-author-input').value.trim()) {
+        await doSearch();
+    } else {
+        alert('Geen boek gevonden voor deze foto. Probeer de voorkant te scannen of vul handmatig in.');
+        showStep('add-step-input');
+    }
 }
 
 function updateSearchBtnState() {
