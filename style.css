@@ -453,6 +453,13 @@ textarea { resize: vertical; }
 
 .btn-secondary:active { background: var(--bg); }
 
+.divider-text {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    margin: 12px 0;
+}
+
 .btn-text {
     background: none;
     border: none;

@@ -5,6 +5,7 @@ import { syncToGitHub, isSyncEnabled } from './github-sync.js';
 import { generatePDF } from './pdf.js';
 import { parseCSV } from './csv.js';
 import { isApiKeyConfigured, generateRecommendations } from './recommendations.js';
+import { recognizePoster } from './poster-recognition.js';
 
 // ---- State ----
 let films = [];
@@ -184,7 +185,10 @@ async function doSearch() {
     if (!query) return;
 
     currentFilm.watchDate = $('#film-date-input').value || today();
+    await runSearch(query);
+}
 
+async function runSearch(query) {
     // If the user pasted an IMDb URL or ID directly, use it immediately
     const directImdbID = extractImdbID(query);
     if (directImdbID) {
@@ -238,6 +242,26 @@ async function doSearch() {
         } else {
             showStep('add-step-input');
         }
+    }
+}
+
+async function handlePosterRecognition(file) {
+    if (!isApiKeyConfigured()) {
+        alert('Posterherkenning vereist een Anthropic API-sleutel. Sla deze eerst op bij Instellingen → Aanbevelingen.');
+        return;
+    }
+
+    showStep('add-step-loading');
+    $('#loading-text').textContent = 'Poster herkennen...';
+
+    try {
+        const { title } = await recognizePoster(file);
+        $('#film-title-input').value = title;
+        currentFilm.watchDate = $('#film-date-input').value || today();
+        await runSearch(title);
+    } catch (err) {
+        alert('Poster herkennen mislukt: ' + err.message);
+        showStep('add-step-input');
     }
 }
 
@@ -709,6 +733,15 @@ function initEventListeners() {
 
     // Search button
     $('#btn-search').addEventListener('click', doSearch);
+
+    // Poster recognition
+    $('#btn-poster').addEventListener('click', () => $('#poster-file').click());
+    $('#poster-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        e.target.value = ''; // allow re-selecting the same file next time
+        if (file) handlePosterRecognition(file);
+    });
+
     $('#btn-skip-imdb').addEventListener('click', () => showStep('add-step-review'));
     $('#btn-confirm').addEventListener('click', () => showStep('add-step-review'));
     $('#btn-save').addEventListener('click', doSave);

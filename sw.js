@@ -1,4 +1,4 @@
-const CACHE_NAME = 'filmlog-v13';
+const CACHE_NAME = 'filmlog-v14';
 const STATIC_ASSETS = [
     './',
     './index.html',
@@ -15,6 +15,7 @@ const JS_ASSETS = [
     './js/pdf.js',
     './js/csv.js',
     './js/recommendations.js',
+    './js/poster-recognition.js',
 ];
 
 self.addEventListener('install', (e) => {
