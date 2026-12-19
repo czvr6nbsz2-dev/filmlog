@@ -24,6 +24,20 @@ Voer de sleutel in bij de eerste keer openen, of later via Instellingen.
 - JSON backup/restore
 - Werkt offline (PWA)
 
+## Aanbevelingen en smaakduiding
+
+Hiervoor roept de app geen AI aan en is geen Anthropic-sleutel nodig. Claude maakt de tips en de smaakduiding buiten de app en zet ze als JSON-bestand in deze repo; de app toont alleen wat daar staat.
+
+- FilmLog-tips: `data/aanbevelingen.json`
+- Smaakduiding (stats.html): `data/smaakduiding.json`
+- BoekLog-tips: `boeklog/data/aanbevelingen.json`
+
+Werkwijze: vraag in een Claude Code-sessie die toegang heeft tot deze repo om bijvoorbeeld "10 filmtips", "tips rond Japan" of "een nieuwe smaakduiding". Claude leest `data/films.json` (of `boeklog/data/boeken.json`), werkt het bestand bij en zet het op `main`. Een gewone Claude-chat kan niet in de repo schrijven.
+
+## Fotoherkenning (enige betaalde API)
+
+Film toevoegen via een foto van de poster, en boek toevoegen via een foto van de kaft, gebruiken Claude via je eigen Anthropic API-sleutel. Die sleutel staat alleen in je browser en voer je in bij Instellingen → Fotoherkenning. Zonder sleutel werkt de rest van de app gewoon.
+
 ## CSV formaat
 
 ```csv

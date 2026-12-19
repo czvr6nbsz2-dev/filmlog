@@ -871,3 +871,6 @@ textarea { resize: vertical; }
 }
 
 .edit-seg { margin-bottom: 4px; }
+
+.rec-list-head { padding: 16px 16px 4px; }
+.rec-list-head h3 { margin: 0 0 4px; font-size: 1rem; }

@@ -216,114 +216,35 @@ function barChart(rows, color, formatVal) {
   return wrap;
 }
 
-// ─────────── AI SMAAKDUIDING (B5) ───────────
-const ANTHROPIC_KEY = 'filmlog_anthropic_token';
-const TASTE_CACHE = 'filmlog_taste_profile';
-
-function formatFilmsForTaste(films) {
-  const rated = films.filter(f => num(f.myRating) != null);
-  const pool = (rated.length >= 10 ? rated : films).slice();
-  // hoogst beoordeelde eerst, zodat de smaaksignalen vooraan staan
-  pool.sort((a, b) => (num(b.myRating) || 0) - (num(a.myRating) || 0));
-  return pool.slice(0, 60).map(f => {
-    const r = num(f.myRating);
-    const parts = [`"${f.title}"`];
-    if (f.year) parts.push(`(${f.year})`);
-    if (f.directors) parts.push(`dir. ${f.directors}`);
-    if (f.genres) parts.push(`[${f.genres}]`);
-    if (r != null) parts.push(`— mijn cijfer ${r}/10`);
-    if (f.imdbRating) parts.push(`(IMDb ${f.imdbRating})`);
-    return '- ' + parts.join(' ');
-  }).join('\n');
-}
-
-async function generateTaste(films, target) {
-  const key = localStorage.getItem(ANTHROPIC_KEY);
-  if (!key) {
-    target.innerHTML = '<div class="ai-err">Geen Anthropic-sleutel gevonden. Voer hem in via de FilmLog-app → Instellingen, en open deze pagina daarna op hetzelfde (github.io) domein.</div>';
-    return;
-  }
-  target.innerHTML = '<div class="ai-loading">Claude leest je filmlijst…</div>';
-
-  const system = `Je bent een scherpzinnige filmcurator. Je krijgt iemands kijkgeschiedenis met hun eigen cijfers. Schrijf een korte, persoonlijke smaakduiding in het Nederlands.
-
-Structuur (gebruik exact deze koppen, zonder opsommingstekens):
-SMAAKPROFIEL: 2-3 zinnen die de rode draad in hun smaak benoemen (genres, thema's, regisseurs, tijdperken, stemming).
-OPVALLEND: 1-2 zinnen over een patroon dat opvalt — bijvoorbeeld waar hun cijfers afwijken van de consensus, of een verrassende voorkeur.
-BLINDE VLEK: 1 concrete suggestie voor een regisseur, stroming of land dat goed bij hun smaak past maar ontbreekt.
-
-Houd het bondig, concreet en vermijd clichés. Spreek de persoon aan met "je".`;
-
-  const user = `Mijn kijkgeschiedenis (hoogst beoordeeld eerst):\n\n${formatFilmsForTaste(films)}`;
-
-  try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': key,
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true'
-      },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
-        max_tokens: 600,
-        temperature: 0.7,
-        system,
-        messages: [{ role: 'user', content: user }]
-      })
-    });
-    if (!res.ok) {
-      const body = await res.text();
-      if (res.status === 401) throw new Error('Anthropic-sleutel ongeldig. Controleer hem in de app.');
-      if (res.status === 429) throw new Error('Te veel verzoeken — even wachten en opnieuw proberen.');
-      let msg = `API-fout (${res.status})`;
-      try { msg = JSON.parse(body).error?.message || msg; } catch (_) {}
-      throw new Error(msg);
-    }
-    const data = await res.json();
-    const text = data?.content?.[0]?.text?.trim();
-    if (!text) throw new Error('Leeg antwoord van Claude.');
-    try { localStorage.setItem(TASTE_CACHE, JSON.stringify({ text, n: films.length, at: Date.now() })); } catch (_) {}
-    showTaste(target, text, true);
-  } catch (e) {
-    target.innerHTML = `<div class="ai-err">${e.message}</div>`;
-    const actions = el('div', 'ai-actions');
-    const retry = el('button', 'ai-btn', 'Opnieuw proberen');
-    retry.onclick = () => generateTaste(films, target);
-    actions.appendChild(retry);
-    target.appendChild(actions);
-  }
-}
-
-function showTaste(target, text, fresh) {
-  target.innerHTML = '';
-  target.appendChild(el('div', 'ai-text', text.replace(/&/g, '&amp;').replace(/</g, '&lt;')));
-  const actions = el('div', 'ai-actions');
-  const again = el('button', 'ai-btn', '↻ Opnieuw genereren');
-  again.onclick = () => generateTaste(window.__FILMS__, target);
-  actions.appendChild(again);
-  target.appendChild(actions);
-  if (!fresh) target.appendChild(el('div', 'ai-note', 'Eerder gegenereerd — klik op "Opnieuw genereren" voor een nieuwe duiding.'));
-}
+// ─────────── SMAAKDUIDING (gemaakt door Claude) ───────────
+// De pagina roept zelf geen AI aan. Claude schrijft de duiding vanuit
+// een Claude Code-sessie naar data/smaakduiding.json: { "datum", "aantalFilms", "tekst" }.
+const TASTE_URL = 'https://raw.githubusercontent.com/czvr6nbsz2-dev/filmlog/main/data/smaakduiding.json';
 
 function buildTasteSection(films) {
-  window.__FILMS__ = films;
-  const sec = section('Smaakduiding', 'Laat Claude je kijkgeschiedenis lezen en je smaak in een paar zinnen samenvatten.');
+  const sec = section('Smaakduiding', 'Geschreven door Claude op basis van je kijklog.');
   const box = el('div', 'ai-box');
-  const body = el('div');
-
-  const cached = (() => { try { return JSON.parse(localStorage.getItem(TASTE_CACHE)); } catch (_) { return null; } })();
-  if (cached?.text) {
-    showTaste(body, cached.text, false);
-  } else {
-    const btn = el('button', 'ai-btn', '✨ Genereer smaakduiding');
-    btn.onclick = () => { btn.disabled = true; generateTaste(films, body); };
-    body.appendChild(btn);
-    body.appendChild(el('div', 'ai-note', 'Gebruikt je Anthropic-sleutel uit de app-instellingen. Eén korte API-aanroep.'));
-  }
+  const body = el('div', 'ai-loading', 'Smaakduiding ophalen…');
   box.appendChild(body);
   sec.appendChild(box);
+
+  fetch(TASTE_URL, { cache: 'no-store' })
+    .then(res => res.status === 404 ? null : (res.ok ? res.json() : Promise.reject(new Error(`GitHub ${res.status}`))))
+    .then(data => {
+      body.className = '';
+      body.innerHTML = '';
+      if (!data?.tekst) {
+        body.appendChild(el('div', 'ai-note', 'Nog geen smaakduiding. Vraag Claude in een Code-sessie met toegang tot de repo om een smaakduiding; die verschijnt dan hier.'));
+        return;
+      }
+      body.appendChild(el('div', 'ai-text', data.tekst.replace(/&/g, '&amp;').replace(/</g, '&lt;')));
+      const n = data.aantalFilms ? ` op basis van ${data.aantalFilms} films` : '';
+      const extra = data.aantalFilms && films.length > data.aantalFilms
+        ? ` Er zijn sindsdien ${films.length - data.aantalFilms} films bijgekomen; vraag Claude om een nieuwe duiding.` : '';
+      body.appendChild(el('div', 'ai-note', `Geschreven ${data.datum || ''}${n}.${extra}`));
+    })
+    .catch(e => { body.className = 'ai-err'; body.textContent = 'Smaakduiding ophalen mislukt: ' + e.message; });
+
   return sec;
 }
 

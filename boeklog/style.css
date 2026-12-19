@@ -862,3 +862,6 @@ textarea { resize: vertical; }
 
 #anthropic-status.success { color: var(--green); }
 #anthropic-status.error { color: var(--red); }
+
+.rec-list-head { padding: 16px 16px 4px; }
+.rec-list-head h3 { margin: 0 0 4px; font-size: 1rem; }
