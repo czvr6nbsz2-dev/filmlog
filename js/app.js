@@ -5,7 +5,8 @@ import { syncToGitHub, isSyncEnabled } from './github-sync.js';
 import { generatePDF } from './pdf.js';
 import { parseCSV } from './csv.js';
 import { loadRecommendations } from './recommendations.js';
-import { recognizePoster, isApiKeyConfigured } from './poster-recognition.js';
+import { recognizePoster } from './poster-recognition.js';
+import { isApiKeyConfigured, setAnthropicKey, setGitHubToken } from './claude.js';
 
 // ---- State ----
 let films = [];
@@ -776,12 +777,11 @@ function initEventListeners() {
         const input = $('#settings-anthropic-key');
         const status = $('#anthropic-status');
         const key = input.value.trim();
+        setAnthropicKey(key);
         if (key) {
-            localStorage.setItem('filmlog_anthropic_token', key);
             status.textContent = 'Sleutel opgeslagen';
             status.className = 'hint anthropic-status success';
         } else {
-            localStorage.removeItem('filmlog_anthropic_token');
             status.textContent = 'Sleutel verwijderd';
             status.className = 'hint anthropic-status error';
         }
@@ -797,7 +797,7 @@ function initEventListeners() {
     // Settings: GitHub token
     $('#btn-save-github-token').addEventListener('click', () => {
         const token = $('#settings-github-token').value.trim();
-        setSetting('githubToken', token);
+        setGitHubToken(token);
         const syncStatus = $('#github-sync-status');
         if (token) {
             syncStatus.textContent = 'Token opgeslagen — sync actief';

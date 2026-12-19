@@ -4,7 +4,8 @@ import { isSyncEnabled, syncAll } from './github.js';
 import { generatePDF } from './pdf.js';
 import { parseCSV, exportCSV } from './csv.js';
 import { loadRecommendations } from './recommendations.js';
-import { recognizeBookCover, isApiKeyConfigured } from './vision.js';
+import { recognizeBookCover } from './vision.js';
+import { isApiKeyConfigured, setAnthropicKey, getGitHubToken, setGitHubToken } from '../../js/claude.js';
 import { detectIsbnFromFile } from './barcode.js';
 
 // ---- State ----
@@ -503,7 +504,7 @@ function openSettings() {
         csvSection.innerHTML = '<h3>CSV Import</h3><p style="color:var(--green)">\u2713 Import voltooid</p>';
     }
     // GitHub sync settings
-    $('#github-token').value = getSetting('github_token') || '';
+    $('#github-token').value = getGitHubToken();
     $('#github-repo').value = getSetting('github_repo') || 'czvr6nbsz2-dev/filmlog';
     $('#github-path').value = getSetting('github_path') || 'boeklog/data/boeken.json';
     const ghStatus = $('#github-status');
@@ -704,7 +705,7 @@ function initEventListeners() {
         const token = $('#github-token').value.trim();
         const repo = $('#github-repo').value.trim();
         const path = $('#github-path').value.trim();
-        setSetting('github_token', token);
+        setGitHubToken(token);
         if (repo) setSetting('github_repo', repo);
         if (path) setSetting('github_path', path);
         const ghStatus = $('#github-status');
@@ -753,8 +754,7 @@ function initEventListeners() {
     $('#btn-anthropic-save').addEventListener('click', () => {
         const input = $('#anthropic-token');
         const token = input.value.trim();
-        if (token) localStorage.setItem('boeklog_anthropic_token', token);
-        else localStorage.removeItem('boeklog_anthropic_token');
+        setAnthropicKey(token);
         input.value = '';
         updateAnthropicStatus();
     });

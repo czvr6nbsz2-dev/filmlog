@@ -1,11 +1,11 @@
-import { getSetting } from './db.js';
+import { getGitHubToken } from './claude.js';
 
 const REPO = 'czvr6nbsz2-dev/filmlog';
 const PATH = 'data/films.json';
 const API = 'https://api.github.com';
 
 function getToken() {
-    return getSetting('githubToken') || '';
+    return getGitHubToken();
 }
 
 export function isSyncEnabled() {

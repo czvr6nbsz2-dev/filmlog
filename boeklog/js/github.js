@@ -1,10 +1,11 @@
 import { getSetting, setSetting } from './db.js';
+import { getGitHubToken } from '../../js/claude.js';
 
 const API_BASE = 'https://api.github.com';
 
 function getConfig() {
     return {
-        token: getSetting('github_token'),
+        token: getGitHubToken(),
         repo: getSetting('github_repo') || 'czvr6nbsz2-dev/filmlog',
         path: getSetting('github_path') || 'boeklog/data/boeken.json',
     };
