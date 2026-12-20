@@ -1,6 +1,26 @@
 [
   {
     "location": "bioscoop",
+    "watchDate": "2026-12-20",
+    "title": "You Can See Everything",
+    "imdbID": "tt45368240",
+    "year": "2026",
+    "directors": "Nathan Fielder, Lance Oppenheim",
+    "actors": "Billy Evans, Nathan Fielder, Elizabeth Holmes",
+    "plot": "Thirty-four days before she's sent to prison, notorious Theranos founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait becomes a mind-bending three-year journey.",
+    "imdbRating": "7.9",
+    "posterURL": "https://m.media-amazon.com/images/M/MV5BMDkwNGRiNjYtZTQ4MC00MWFhLWI3MjYtNzk1MDY2ZTNiY2Q4XkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
+    "tmdbId": 1765072,
+    "tmdbRating": "8.3",
+    "genres": "Documentaire",
+    "runtime": "175",
+    "myReview": null,
+    "myRating": 8,
+    "id": "376beb61-b2db-4964-bde8-4018a47401a8",
+    "updatedAt": "2026-12-20T21:49:22.222Z"
+  },
+  {
+    "location": "bioscoop",
     "watchDate": "2026-12-13",
     "title": "The Debut",
     "imdbID": "tt34718200",
