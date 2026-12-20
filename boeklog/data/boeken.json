@@ -3596,5 +3596,20 @@
     "myRating": 8,
     "id": "190ba14f-adae-40b4-bdf2-2d48db9306c6",
     "updatedAt": "2026-12-19T11:20:29.801Z"
+  },
+  {
+    "readDate": "2026-12-20",
+    "title": "Moscow X",
+    "author": "David McCloskey",
+    "openLibraryKey": "/works/OL34416516W",
+    "publishYear": "2023",
+    "coverURL": "https://covers.openlibrary.org/b/id/14664728-M.jpg",
+    "description": null,
+    "subjects": null,
+    "numberOfPages": 464,
+    "myReview": null,
+    "myRating": null,
+    "id": "972a494e-7386-401a-b54b-5519ed790e2a",
+    "updatedAt": "2026-12-20T11:50:35.613Z"
   }
 ]
