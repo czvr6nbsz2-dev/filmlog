@@ -1,6 +1,26 @@
 [
   {
     "location": "bioscoop",
+    "watchDate": "2026-12-21",
+    "title": "La bola negra",
+    "imdbID": "tt35511966",
+    "year": "2026",
+    "directors": "Javier Ambrossi, Javier Calvo",
+    "actors": "Penélope Cruz, Glenn Close, Miguel Bernardeau",
+    "plot": "Explores what it means to be gay throughout different eras, focusing on \"three existences\" that are connected through themes of sexuality, desire, pain, and inheritance.",
+    "imdbRating": "7.0",
+    "posterURL": "https://m.media-amazon.com/images/M/MV5BOGU5ODg4MDMtNjliOS00YWYzLWFlOGUtOGUwMjNmZGUyOWQ0XkEyXkFqcGc@._V1_QL75_UY562_CR7,0,380,562_.jpg",
+    "tmdbId": 1422041,
+    "tmdbRating": "7.7",
+    "genres": "Drama, Oorlog",
+    "runtime": "155",
+    "myReview": null,
+    "myRating": 3,
+    "id": "036eed71-0273-4ff1-a6dd-d6325e69ea6b",
+    "updatedAt": "2026-12-21T21:30:41.324Z"
+  },
+  {
+    "location": "bioscoop",
     "watchDate": "2026-12-20",
     "title": "You Can See Everything",
     "imdbID": "tt45368240",
