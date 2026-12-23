@@ -3611,5 +3611,20 @@
     "myRating": null,
     "id": "972a494e-7386-401a-b54b-5519ed790e2a",
     "updatedAt": "2026-12-20T11:50:35.613Z"
+  },
+  {
+    "readDate": "2026-12-23",
+    "title": "East West Street",
+    "author": "Philippe Sands",
+    "openLibraryKey": "/works/OL21572351W",
+    "publishYear": "2016",
+    "coverURL": "https://covers.openlibrary.org/b/id/11152282-M.jpg",
+    "description": "539 pages :",
+    "subjects": "Genocide, International law, history, Family, Nuremberg War Crime Trials, Nuremberg, Germany, 1946-1949, Holocaust, Jewish (1939-1945)",
+    "numberOfPages": 500,
+    "myReview": null,
+    "myRating": 7,
+    "id": "55dec7dc-4160-4448-9548-adc76f9783e3",
+    "updatedAt": "2026-12-23T11:51:21.112Z"
   }
 ]
