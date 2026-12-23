@@ -1,6 +1,26 @@
 [
   {
     "location": "bioscoop",
+    "watchDate": "2026-12-23",
+    "title": "Minotaur",
+    "imdbID": "tt37118301",
+    "year": "2026",
+    "directors": "Andrey Zvyagintsev",
+    "actors": "Dmitriy Mazurov, Iris Lebedeva, Boris Kudrin",
+    "plot": "A high-powered executive's meticulously controlled existence unravels when professional crises, global chaos, and marital betrayal converge, pushing him toward a dangerous breaking point.",
+    "imdbRating": "7.6",
+    "posterURL": "https://m.media-amazon.com/images/M/MV5BZjEwOWY3YTAtYzVlYS00YTdlLWJkMGQtMjkwM2M3NTMxZTY1XkEyXkFqcGc@._V1_QL75_UY562_CR21,0,380,562_.jpg",
+    "tmdbId": 848700,
+    "tmdbRating": "7.3",
+    "genres": "Drama, Misdaad, Thriller",
+    "runtime": "142",
+    "myReview": null,
+    "myRating": 8,
+    "id": "a9f1039b-aaab-4586-8627-4dbc63e5d860",
+    "updatedAt": "2026-12-23T20:23:36.880Z"
+  },
+  {
+    "location": "bioscoop",
     "watchDate": "2026-12-21",
     "title": "La bola negra",
     "imdbID": "tt35511966",
