@@ -9,12 +9,12 @@
  "theme_color": "#0d0c0c",
  "icons": [
   {
-   "src": "projector-180.png",
+   "src": "projector-rood-180.png",
    "sizes": "180x180",
    "type": "image/png"
   },
   {
-   "src": "projector-512.png",
+   "src": "projector-rood-512.png",
    "sizes": "512x512",
    "type": "image/png"
   }
