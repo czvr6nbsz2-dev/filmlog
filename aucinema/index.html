@@ -24,11 +24,17 @@ header{height:clamp(250px,42vw,470px);display:grid;place-items:center;text-align
 @media(max-width:679px){header{background-size:auto,auto,auto 112%}}
 h1{margin:0;font:italic 500 clamp(50px,11vw,116px)/1 "Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;letter-spacing:-.01em;font-variation-settings:"opsz" 22;color:#f6f1e6;text-shadow:0 0 28px #f6f1e640,0 2px 22px #000}
 header p{margin:10px 0 0;font-size:16px;color:#e9e3d6;text-shadow:0 1px 8px #000}
-.filters{padding-block:14px 12px;display:grid;gap:8px}#zalen:empty{display:none}
+.filters{padding-block:14px 4px;display:grid;gap:4px}#zalen:empty{display:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #zoek{width:100%;min-height:44px;font-size:16px;padding:0 14px;border:1px solid #57514c;background:var(--bg);border-radius:3px}
 .tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;background:var(--chip);border-radius:3px;cursor:pointer;font-size:16px}
-.tog input{width:20px;height:20px;margin:0;accent-color:var(--c,var(--ivory))}
+.tog input{width:20px;height:20px;margin:0;appearance:none;-webkit-appearance:none;flex:none;border:1px solid #7d756c;border-radius:4px;background:#0d0c0c 50%/74% no-repeat;cursor:pointer}
+.tog input:checked{border-color:var(--c,var(--ivory));background-color:var(--c,var(--ivory));background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.7 3.7L13.5 4' fill='none' stroke='%23141211' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.tog.red input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.7 3.7L13.5 4' fill='none' stroke='%23f6ece9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#meer{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 4px 0 2px;cursor:pointer;font-size:15px;color:var(--soft)}
+#meer:focus-visible{outline:2px solid var(--ivory)}#meertekst{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#meertekst b{color:var(--ink);font-weight:500}
+#meer::after{content:'';flex:none;width:8px;height:8px;margin:-4px 6px 0 0;border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}#meer[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:4px}
+#elders{display:grid;gap:8px}
 .sub{background:none;border:1px solid var(--line)}
 .bar{position:sticky;top:0;z-index:2;background:#191716;border-block:1px solid #3a3532}
 .bar .in,.film{display:grid;grid-template-columns:var(--p) minmax(0,1fr);column-gap:12px}
@@ -87,7 +93,7 @@ details p{margin:4px 0 0;max-width:68ch}
 <header><div><h1>Au cinéma!</h1><p id="stand">Programma laden…</p></div></header>
 <main>
 <div class="in filters">
- <div class="row" id="thuis" role="group" aria-label="Wageningen"></div><div class="row" id="steden" role="group" aria-label="Andere steden"></div><div class="row" id="zalen"></div>
+ <div class="row" id="thuis" role="group" aria-label="Wageningen"></div><button id="meer" aria-expanded="false" aria-controls="elders"><span id="meertekst">Andere bioscopen</span></button><div id="elders" hidden><div class="row" id="steden" role="group" aria-label="Andere steden"></div><div class="row" id="zalen"></div></div>
 </div>
 <div class="bar"><div class="in"><div class="nav"><button id="terug" aria-label="Eerdere dagen">‹</button><button id="verder" aria-label="Latere dagen">›</button><button id="nu"></button></div><div class="days" id="kop"></div></div></div>
 <div class="in" id="lijst"></div>
@@ -111,9 +117,10 @@ const kleur=v=>v.color==='red'?'--c:var(--red)':v.color?'--c:var(--ivory);--k:#1
 function filters(){
  const thuis=D.venues.filter(v=>v.home),steden=[...new Set(D.venues.filter(v=>!v.home).map(v=>v.city))],on=v=>st.aan.includes(v.id);
  const box=(id,l,c,s,k)=>`<label class="tog ${k}" style="${s}"><input type="checkbox" id="${esc(id)}" ${c?'checked':''}>${esc(l)}</label>`;
- $('thuis').innerHTML=thuis.map(v=>box('v-'+v.id,v.short.replace(/\u00ad/g,''),on(v),kleur(v),'')).join('');
+ $('thuis').innerHTML=thuis.map(v=>box('v-'+v.id,v.short.replace(/\u00ad/g,''),on(v),kleur(v),v.color||'')).join('');
  $('steden').innerHTML=steden.map(s=>box('s-'+s,s,D.venues.some(v=>v.city===s&&on(v)),'','')).join('');
  const open=D.venues.filter(v=>!v.home&&D.venues.filter(w=>w.city===v.city).length>1&&D.venues.some(w=>w.city===v.city&&on(w)));
+ const gekozen=steden.filter(s=>D.venues.some(v=>v.city===s&&on(v)));$('meertekst').innerHTML='Andere bioscopen'+(gekozen.length?': <b>'+gekozen.map(esc).join(', ')+'</b>':'');
  $('zalen').innerHTML=open.map(v=>box('v-'+v.id,v.name,on(v),'','sub')).join('');
 }
 function draw(){
@@ -183,6 +190,7 @@ $('strip').onclick=e=>{const b=e.target.closest('button');if(!b)return;off=Math.
 document.querySelector('.filters').addEventListener('change',e=>{const i=e.target.id;if(!/^[vs]-/.test(i))return;
  const ids=i[0]==='v'?[i.slice(2)]:D.venues.filter(v=>!v.home&&v.city===i.slice(2)).map(v=>v.id);
  st.aan=st.aan.filter(x=>!ids.includes(x));if(e.target.checked)st.aan.push(...ids);save();filters();draw();$(i)?.focus()});
+$('meer').onclick=()=>{const o=$('elders').hidden;$('elders').hidden=!o;$('meer').setAttribute('aria-expanded',o)};
 let br=cols();addEventListener('resize',()=>{if(D&&cols()!==br){br=cols();draw()}});
 let geladen=0;
 const laad=()=>fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;geladen=Date.now();
