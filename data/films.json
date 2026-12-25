@@ -1,5 +1,25 @@
 [
   {
+    "location": "thuis",
+    "watchDate": "2026-12-25",
+    "title": "Ebenezer",
+    "imdbID": "tt38773219",
+    "year": "2026",
+    "directors": "Ti West",
+    "actors": "Johnny Depp, Rupert Grint, Ian McKellen",
+    "plot": "A thrilling ghost story set in Dickens' London, following one man's supernatural journey to face his past, present and future as he fights for a second chance at redemption.",
+    "imdbRating": "7.2",
+    "posterURL": "https://m.media-amazon.com/images/M/MV5BY2Y0NWM2N2EtMjdkMS00NTc0LTg4NDctZmUyYTA4YWZlY2EwXkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
+    "tmdbId": 1567605,
+    "tmdbRating": "7.5",
+    "genres": "Fantasie, Komedie",
+    "runtime": "115",
+    "myReview": null,
+    "myRating": 7,
+    "id": "f448900a-8ad7-4269-8ff7-4070670226ae",
+    "updatedAt": "2026-12-25T21:41:58.079Z"
+  },
+  {
     "location": "bioscoop",
     "watchDate": "2026-12-23",
     "title": "Minotaur",
