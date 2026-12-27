@@ -3635,5 +3635,20 @@
     "myRating": 6,
     "id": "bb9a2c6e-b216-4ca3-aceb-49648ff63edb",
     "updatedAt": "2026-12-27T13:08:58.121Z"
+  },
+  {
+    "readDate": "2026-12-27",
+    "title": "The magician",
+    "author": "Colm Toibin",
+    "openLibraryKey": "/works/OL24585810W",
+    "publishYear": "2021",
+    "coverURL": "https://covers.openlibrary.org/b/id/11243397-M.jpg",
+    "description": "A fictional biography of Thomas Mann.",
+    "subjects": "German literature, Fiction, German Novelists, Gay men, Bohemianism",
+    "numberOfPages": 500,
+    "myReview": null,
+    "myRating": 6,
+    "id": "c6cc7131-aabc-4f4a-88d8-0c6a8c36029d",
+    "updatedAt": "2026-12-27T13:09:52.420Z"
   }
 ]
