@@ -3634,7 +3634,8 @@
     "myReview": null,
     "myRating": 6,
     "id": "bb9a2c6e-b216-4ca3-aceb-49648ff63edb",
-    "updatedAt": "2026-12-27T13:08:58.121Z"
+    "updatedAt": "2026-12-27T13:10:00.875Z",
+    "deletedAt": "2026-12-27T13:10:00.875Z"
   },
   {
     "readDate": "2026-12-27",
