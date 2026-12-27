@@ -3626,5 +3626,14 @@
     "myRating": 7,
     "id": "55dec7dc-4160-4448-9548-adc76f9783e3",
     "updatedAt": "2026-12-23T11:51:21.112Z"
+  },
+  {
+    "readDate": "2026-12-27",
+    "title": "De tovenaar",
+    "author": "Colm toibin",
+    "myReview": null,
+    "myRating": 6,
+    "id": "bb9a2c6e-b216-4ca3-aceb-49648ff63edb",
+    "updatedAt": "2026-12-27T13:08:58.121Z"
   }
 ]
