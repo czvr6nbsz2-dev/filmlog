@@ -1,5 +1,25 @@
 [
   {
+    "location": "bioscoop",
+    "watchDate": "2026-12-28",
+    "title": "Ink",
+    "imdbID": "tt37967547",
+    "year": "2027",
+    "directors": "Danny Boyle",
+    "actors": "Guy Pearce, Jack O&apos;Connell, Claire Foy",
+    "plot": "In 1969, as rising media tycoon acquires the daily newspaper \"The Sun,\" his partnership with editor Larry Lamb turns the paper into Britain's most influential tabloid.",
+    "imdbRating": "6.8",
+    "posterURL": "https://m.media-amazon.com/images/M/MV5BZTJlMDkxODMtODE4MC00YjQ2LTlhZGItOTJiYzcwYTc3NDAzXkEyXkFqcGc@._V1_QL75_UY562_CR35,0,380,562_.jpg",
+    "tmdbId": 1532610,
+    "tmdbRating": "6.2",
+    "genres": "Historisch, Drama",
+    "runtime": "117",
+    "myReview": null,
+    "myRating": 9,
+    "id": "27a92116-759c-4540-9cee-72b3ba1a8b1f",
+    "updatedAt": "2026-12-28T21:08:23.532Z"
+  },
+  {
     "location": "thuis",
     "watchDate": "2026-12-25",
     "title": "Ebenezer",
