@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <title>Au cinéma!</title>
-<meta name="claude:search" content="Bioscoopagenda met films, dagen en speeltijden per bioscoop, in zwart-wit met een donkerrood fluweelaccent, als een bioscoopzaal uit de jaren vijftig met pluche gordijn en stoelen. Je zet bioscopen aan of uit, veegt door de dagen, bekijkt en vult je verlanglijst aan, zoekt een film en tikt op een tijd om naar de voorstelling te gaan. Ook wel: filmladder, filmoverzicht, bioscoopprogramma.">
+<meta name="claude:search" content="Bioscoopagenda met films, dagen en speeltijden per bioscoop, in zwart-wit met een donkerrood fluweelaccent, als een bioscoopzaal uit de jaren vijftig met pluche gordijn en stoelen. Je zet bioscopen aan of uit, veegt door de dagen, klikt films weg die je niets lijken, bekijkt en vult je verlanglijst aan, zoekt een film en tikt op een tijd om naar de voorstelling te gaan. Ook wel: filmladder, filmoverzicht, bioscoopprogramma.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0d0c0c">
@@ -51,6 +51,9 @@ header p{margin:10px 0 0;font-size:16px;color:#e9e3d6;text-shadow:0 1px 8px #000
 #nu{display:none}
 .bar .track>div{padding:9px 0;text-align:center;font-size:14px;line-height:1.25}
 .bar .days b{display:block;font-size:16px;font-weight:500}.bar .track>div{color:var(--soft)}.bar .days b{color:var(--ink)}
+.x{all:unset;position:absolute;top:5px;right:-12px;width:44px;height:44px;cursor:pointer;background:linear-gradient(45deg,#0000 47%,var(--soft) 47% 53%,#0000 53%) 50%/15px 15px no-repeat,linear-gradient(-45deg,#0000 47%,var(--soft) 47% 53%,#0000 53%) 50%/15px 15px no-repeat}.x:focus-visible{outline:2px solid var(--ivory);outline-offset:-6px}
+.film{position:relative}.film:has(.x) h2,.film .x~.wish{padding-right:30px}
+#lijst .niet{border-top:0;border-bottom:1px solid var(--line);color:var(--soft)}#uit{margin-top:14px}#uit .niet:first-of-type{border-top:0}
 .film{padding-block:16px;border-bottom:1px solid var(--line)}
 .pic,.nop{width:100%;aspect-ratio:2/3;background:var(--deep) 0 0/800% 500%;border-radius:2px;}
 .nop{color:var(--ivory);font-weight:500;font-size:13px;padding:8px;overflow:hidden;line-height:1.15}
@@ -74,7 +77,7 @@ details p{margin:4px 0 0;max-width:68ch}
 .extra{padding-top:34px}
 .extra h2{font:italic 500 clamp(30px,6vw,46px)/1.05 "Bodoni Moda",Didot,Georgia,serif;margin-bottom:14px}
 .koprij{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.extra .koprij h2{margin:0}
-.knop{min-height:44px;padding:0 16px;border:1px solid var(--ivory);border-radius:3px;background:none;cursor:pointer;font-weight:500;color:var(--ink)}.knop:active{background:var(--ivory);color:#141211}
+.knop{min-height:44px;padding:0 16px;border:1px solid var(--ivory);border-radius:3px;background:none;cursor:pointer;font-weight:500;color:var(--ink)}.knop.dun{border-color:#57514c;color:var(--soft)}.knop:active{background:var(--ivory);color:#141211}
 #toevoegen,#koppel{margin-bottom:14px}#koppel p{margin:0 0 10px}#koppel .koprij{margin:10px 0 0}#koppel a{color:var(--ink)}
 #keuzes button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer}#keuzes button:focus-visible{outline:2px solid var(--ivory)}
 #keuzes span{color:var(--soft);font-size:14px;text-align:right;flex:none;max-width:45%}
@@ -107,9 +110,9 @@ details p{margin:4px 0 0;max-width:68ch}
 </main>
 <section class="in extra" id="wensen" hidden><div class="koprij"><h2>Verlanglijst</h2><button class="knop" id="plus" aria-expanded="false" aria-controls="toevoegen" hidden>+ Film</button></div>
 <form id="toevoegen" hidden autocomplete="off"><input id="titel" type="text" placeholder="Titel van de film" aria-label="Titel van de film" enterkeyhint="done" autocapitalize="sentences" spellcheck="false"><div id="keuzes"></div></form>
-<form id="koppel" hidden><p>Eén keer koppelen, dan bewaart dit apparaat je verlanglijst in je eigen GitHub. Gebruik hetzelfde GitHub-token als in FilmLog.</p><input id="github-token" type="password" placeholder="GitHub-token" aria-label="GitHub-token" autocomplete="off"><div class="koprij"><a href="https://github.com/settings/personal-access-tokens/new?name=Au%20cin%C3%A9ma&description=Verlanglijst%20Au%20cin%C3%A9ma&contents=write" target="_blank" rel="noopener">Nieuw token maken</a><button class="knop">Koppelen</button></div></form>
+<form id="koppel" hidden><p>Eén keer koppelen, dan bewaart dit apparaat je verlanglijst en weggeklikte films in je eigen GitHub. Gebruik hetzelfde GitHub-token als in FilmLog.</p><input id="github-token" type="password" placeholder="GitHub-token" aria-label="GitHub-token" autocomplete="off"><div class="koprij"><a href="https://github.com/settings/personal-access-tokens/new?name=Au%20cin%C3%A9ma&description=Verlanglijst%20Au%20cin%C3%A9ma&contents=write" target="_blank" rel="noopener">Nieuw token maken</a><button class="knop">Koppelen</button></div></form>
 <p class="meld" id="meld" role="status"></p><div class="strook" id="wensrij"></div><div id="wensuit"></div><div id="wensniet"></div></section>
-<section class="in extra"><h2>Zoeken</h2><input id="zoek" type="search" placeholder="Zoek film of regisseur" aria-label="Zoek film of regisseur in alle bioscopen" autocomplete="off"><div id="gevonden"></div></section>
+<section class="in extra"><h2>Zoeken</h2><input id="zoek" type="search" placeholder="Zoek film of regisseur" aria-label="Zoek film of regisseur in alle bioscopen" autocomplete="off"><div id="gevonden"></div><details id="uit" hidden><summary>Weggeklikt</summary><div id="uitrij"></div></details></section>
 <section class="later" id="later" hidden><div class="in"><h2>Later te zien</h2><div class="grid" id="strip"></div></div></section>
 <script>
 {
@@ -118,7 +121,7 @@ const DN=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterda
 const p2=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),dag=k=>{const[a,b,c]=k.split('-');return new Date(a,b-1,c)},plus=(k,n)=>{const d=dag(k);d.setDate(d.getDate()+n);return key(d)};
 const nu=()=>{const d=new Date();return key(d)+'T'+p2(d.getHours())+':'+p2(d.getMinutes())};
 const kort=k=>{const d=dag(k);return DN[d.getDay()].slice(0,2)+' '+d.getDate()+' '+MN[d.getMonth()]};
-let D,W={films:[],weg:[]},off=0,maxOff=0,st={aan:null};
+let D,W={films:[],weg:[],uit:[]},off=0,maxOff=0,st={aan:null};
 try{Object.assign(st,JSON.parse(localStorage.getItem('aucinema')||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem('aucinema',JSON.stringify(st))}catch{}};
 const poster=f=>f.p?`<div class="pic" style="background-image:url(posters${+f.p[0]}.jpg);background-position:${f.p[1]%8/7*100}% ${(f.p[1]/8|0)/4*100}%"></div>`:`<div class="nop">${esc(f.title)}</div>`;
@@ -140,13 +143,13 @@ function draw(){
  $('kop').innerHTML='<div class="track">'+ds.map((k,i)=>{const o=off+i-n;return o<0?'<div></div>':`<div${buf(i)?' aria-hidden="true"':''}><b>${o===0?'vandaag':o===1?'morgen':DN[dag(k).getDay()]}</b>${dag(k).getDate()} ${MN[dag(k).getMonth()]}</div>`}).join('')+'</div>';
  let laatste=van;const nuF=[],later=[];
  for(const f of D.films){
-  
+  if(f.uit&&!net.has(f))continue;
   const s=f.shows.filter(x=>st.aan.includes(x.v)&&x.t>=nw).sort((a,b)=>a.t<b.t?-1:1);if(!s.length)continue;
   const l=s[s.length-1].t.slice(0,10);if(l>laatste)laatste=l;
-  const w=s.filter(x=>x.t>=van&&x.t<tot);if(w.length)nuF.push([f,s.filter(x=>x.t>=van0&&x.t<tot0),w[0].t]);else{const e=s.find(x=>x.t>=tot);if(e)later.push([f,s,e.t])}
+  const w=s.filter(x=>x.t>=van&&x.t<tot);if(f.uit&&!w.length)continue;if(w.length)nuF.push([f,s.filter(x=>x.t>=van0&&x.t<tot0),w[0].t]);else{const e=s.find(x=>x.t>=tot);if(e)later.push([f,s,e.t])}
  }
  const cmp=(a,b)=>a[2]<b[2]?-1:a[2]>b[2]?1:0;nuF.sort(cmp);later.sort(cmp);
- $('lijst').innerHTML=nuF.map(([f,w])=>`<article class="film" data-f="${D.films.indexOf(f)}"><div>${poster(f)}</div><div>${f.wish?'<span class="wish">Op je verlanglijst</span>':''}<h2>${esc(f.title)}</h2><p class="meta">${esc([f.dir,f.year,f.min?f.min+'\u00a0min':'',f.genre].filter(Boolean).join(' · '))}</p><div class="days"><div class="track">${ds.map((k,i)=>`<div class="cell${buf(i)?' b':''}"${buf(i)?' inert':''}>${w.filter(x=>x.t.startsWith(k)).map(x=>{const v=V[x.v],h=url(x.u||f.url);return`<a class="t ${v.color?'':'o'}" style="${kleur(v)}" ${h?`href="${h}" target="_blank" rel="noopener"`:''}><b>${esc(x.t.slice(11,16))}</b>${esc(v.short||v.name)}${x.n?`<i>${esc(x.n)}</i>`:''}</a>`}).join('')}</div>`).join('')}</div></div>${f.syn?`<details><summary>Over de film</summary><p>${esc(f.syn)}</p></details>`:''}</div></article>`).join('')||`<p class="msg">${st.aan.length?'Geen films in deze dagen met deze keuze. Veeg verder of zet een bioscoop aan.':'Zet hierboven een bioscoop aan.'}</p>`;
+ $('lijst').innerHTML=nuF.map(([f,w])=>f.uit?`<div class="niet"><span>${esc(f.title)}</span><button data-uit="${D.films.indexOf(f)}">ongedaan maken</button></div>`:`<article class="film" data-f="${D.films.indexOf(f)}"><div>${poster(f)}</div><div>${EIGEN?`<button class="x" data-uit="${D.films.indexOf(f)}" aria-label="${esc(f.title)} niet meer tonen"></button>`:''}${f.wish?'<span class="wish">Op je verlanglijst</span>':''}<h2>${esc(f.title)}</h2><p class="meta">${esc([f.dir,f.year,f.min?f.min+'\u00a0min':'',f.genre].filter(Boolean).join(' · '))}</p><div class="days"><div class="track">${ds.map((k,i)=>`<div class="cell${buf(i)?' b':''}"${buf(i)?' inert':''}>${w.filter(x=>x.t.startsWith(k)).map(x=>{const v=V[x.v],h=url(x.u||f.url);return`<a class="t ${v.color?'':'o'}" style="${kleur(v)}" ${h?`href="${h}" target="_blank" rel="noopener"`:''}><b>${esc(x.t.slice(11,16))}</b>${esc(v.short||v.name)}${x.n?`<i>${esc(x.n)}</i>`:''}</a>`}).join('')}</div>`).join('')}</div></div>${f.syn?`<details><summary>Over de film</summary><p>${esc(f.syn)}</p></details>`:''}</div></article>`).join('')||`<p class="msg">${st.aan.length?'Geen films in deze dagen met deze keuze. Veeg verder of zet een bioscoop aan.':'Zet hierboven een bioscoop aan.'}</p>`;
  $('later').hidden=!later.length;$('strip').innerHTML=later.map(([f,s,t])=>`<button data-t="${esc(t.slice(0,10))}">${poster(f)}<b>${esc(f.title)}</b>vanaf ${esc(kort(t.slice(0,10)))}</button>`).join('');
  maxOff=Math.max(off,Math.round((dag(laatste)-dag(nw.slice(0,10)))/864e5)-n+1,0);
  $('terug').disabled=off===0;$('verder').disabled=laatste<tot;$('nu').disabled=off===0;$('nu').textContent=off?'naar vandaag':'veeg ‹ ›';
@@ -160,7 +163,7 @@ function naar(d){ // d = aantal dagen verder (+) of terug (-)
  document.body.classList.add('snap');setX(-d*stap());
  bezig=setTimeout(()=>{bezig=0;document.body.classList.remove('snap');if(!d){setX(0);return}
   const b=document.querySelector('.bar').getBoundingClientRect().bottom,rij=[...document.querySelectorAll('.film')].find(e=>e.getBoundingClientRect().bottom>b+30),y=rij?.getBoundingClientRect().top;
-  off+=d;setX(0);draw();
+  off+=d;setX(0);net.clear();draw();
   const zelfde=rij&&document.querySelector(`.film[data-f="${rij.dataset.f}"]`);
   if(zelfde&&y<=b+20)scrollBy(0,zelfde.getBoundingClientRect().top-y);else top_()},230)}
 let g=null,sleep=false;
@@ -176,38 +179,47 @@ addEventListener('pointerup',los);addEventListener('pointercancel',los);
 addEventListener('click',e=>{if(sleep){sleep=false;if(e.target.closest('#lijst,.bar')){e.preventDefault();e.stopPropagation()}}},true);
 $('terug').onclick=()=>naar(-cols());
 $('verder').onclick=()=>naar(cols());
-$('nu').onclick=()=>{off=0;draw();top_()};
+$('nu').onclick=()=>{off=0;net.clear();draw();top_()};
 // Verlanglijst en zoeken: kijkt in alle bioscopen, los van de vinkjes
 const plat=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const komend=f=>{const n=nu();return f.shows.filter(x=>x.t>=n)};
-const vind=f=>{const s=komend(f);return`<article class="vind"><div>${poster(f)}</div><div><h3>${esc(f.title)}</h3><p class="meta">${esc([f.dir,f.year,f.min?f.min+'\u00a0min':''].filter(Boolean).join(' · '))}</p>${f.syn?`<p>${esc(f.syn)}</p>`:''}${EIGEN?`<button class="knop" data-wens="${D.films.indexOf(f)}">${f.wish?'Van verlanglijst halen':'Op verlanglijst zetten'}</button>`:''}${D.venues.map(v=>{const w=s.filter(x=>x.v===v.id);return w.length?`<div class="zaal">${esc(v.name)}${v.name.includes(v.city)?'':', '+esc(v.city)}</div><div class="tijden">${w.slice(0,9).map(x=>{const h=url(x.u||f.url);return`<a class="t ${v.color?'':'o'}" style="${kleur(v)}" ${h?`href="${h}" target="_blank" rel="noopener"`:''}><b>${esc(x.t.slice(11,16))}</b>${esc(kort(x.t.slice(0,10)))}</a>`}).join('')}</div>${w.length>9?`<div class="zaal">en nog ${w.length-9} keer later</div>`:''}`:''}).join('')||'<p>Geen komende voorstellingen.</p>'}</div></article>`};
+const vind=f=>{const s=komend(f);return`<article class="vind"><div>${poster(f)}</div><div><h3>${esc(f.title)}</h3><p class="meta">${esc([f.dir,f.year,f.min?f.min+'\u00a0min':''].filter(Boolean).join(' · '))}</p>${f.syn?`<p>${esc(f.syn)}</p>`:''}${EIGEN?`<div class="row"><button class="knop" data-wens="${D.films.indexOf(f)}">${f.wish?'Van verlanglijst halen':'Op verlanglijst zetten'}</button> <button class="knop dun" data-uit="${D.films.indexOf(f)}">${f.uit?'Weer tonen':'Niet tonen'}</button></div>`:''}${D.venues.map(v=>{const w=s.filter(x=>x.v===v.id);return w.length?`<div class="zaal">${esc(v.name)}${v.name.includes(v.city)?'':', '+esc(v.city)}</div><div class="tijden">${w.slice(0,9).map(x=>{const h=url(x.u||f.url);return`<a class="t ${v.color?'':'o'}" style="${kleur(v)}" ${h?`href="${h}" target="_blank" rel="noopener"`:''}><b>${esc(x.t.slice(11,16))}</b>${esc(kort(x.t.slice(0,10)))}</a>`}).join('')}</div>${w.length>9?`<div class="zaal">en nog ${w.length-9} keer later</div>`:''}`:''}).join('')||'<p>Geen komende voorstellingen.</p>'}</div></article>`};
 let open=-1;
+const net=new Set(); // net weggeklikt: blijft als regel met 'ongedaan maken' staan tot je verder veegt
 // Verlanglijst bewaren: wens/wensen.json in Arthurs eigen repo, met het token dat alleen op dit apparaat staat (zelfde opzet als FilmLog)
 const EIGEN=location.hostname==='czvr6nbsz2-dev.github.io',SLEUTEL='github_token',API='https://api.github.com/repos/czvr6nbsz2-dev/filmlog/contents/aucinema/wens/wensen.json';
 const norm=t=>String(t||'').replace(/[’‘'`]/g,'').normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/\((re-?release|nl|ov|4k|\d{4}|[^)]*anniversary|[^)]*sub[^)]*)\)|^eng(lish)? subs?:? | - (extended edition|queer cinema preview)$| \+ (inleiding|nagesprek|q ?& ?a)$/g,' ').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/^(the|a|an|de|het|een|la|le|les|il|el) /,'');
 let gezien=new Map(),wacht=[],bewaart=null;
 const lees=k=>{try{return localStorage.getItem(k)||''}catch{return''}},zet=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}};
 try{wacht=JSON.parse(lees('aucinema-wacht')||'[]')}catch{}
-const goed=w=>w&&Array.isArray(w.films)?{films:w.films.filter(x=>x&&typeof x.t==='string'),weg:(w.weg||[]).filter(x=>x&&typeof x.t==='string')}:null;
-const pas=(w,o)=>{const n=norm(o.t),zonder=l=>l.filter(x=>norm(x.t)!==n);return o.aan?{films:[...zonder(w.films),{t:o.t,d:o.d}],weg:zonder(w.weg)}:{films:zonder(w.films),weg:[...zonder(w.weg),{t:o.t,d:o.d}]}};
-let basis={films:[],weg:[]};
-function merk(){W=wacht.reduce(pas,basis);const s=new Set(W.films.map(x=>norm(x.t)));for(const f of D.films)f.wish=s.has(norm(f.title))}
+const goed=w=>w&&Array.isArray(w.films)?{films:w.films.filter(x=>x&&typeof x.t==='string'),weg:(w.weg||[]).filter(x=>x&&typeof x.t==='string'),uit:(w.uit||[]).filter(x=>x&&typeof x.t==='string')}:null;
+// o.uit: film wegklikken (true) of terughalen (false); anders o.aan: op of van de verlanglijst
+const pas=(w,o)=>{const n=norm(o.t),zonder=l=>l.filter(x=>norm(x.t)!==n),x={t:o.t,d:o.d},opLijst=w.films.some(x=>norm(x.t)===n);
+ if('uit'in o)return{films:o.uit?zonder(w.films):w.films,weg:o.uit&&opLijst?[...zonder(w.weg),x]:w.weg,uit:o.uit?[...zonder(w.uit),{...x,y:o.y}]:zonder(w.uit)};
+ return o.aan?{films:[...zonder(w.films),x],weg:zonder(w.weg),uit:zonder(w.uit)}:{films:zonder(w.films),weg:[...zonder(w.weg),x],uit:w.uit}};
+let basis={films:[],weg:[],uit:[]};
+function merk(){W=wacht.reduce(pas,basis);const s=new Set(W.films.map(x=>norm(x.t))),u=new Map(W.uit.map(x=>[norm(x.t),x]));
+ for(const f of D.films){const n=norm(f.title),x=u.get(n);f.wish=s.has(n);f.uit=!!x&&!(x.y&&f.year&&Math.abs(x.y-f.year)>2)}} // nieuwe verfilming met dezelfde titel blijft zichtbaar
 const kop_=t=>({Authorization:'Bearer '+t,Accept:'application/vnd.github+json'});
 async function haal(t){const r=await fetch(API+'?ref=main&_='+Date.now(),{headers:kop_(t),cache:'no-store'});if(!r.ok)throw r.status;
- const j=await r.json();return{sha:j.sha,w:goed(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0)))))||{films:[],weg:[]}}}
+ const j=await r.json();return{sha:j.sha,w:goed(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0)))))||{films:[],weg:[],uit:[]}}}
 async function bewaar(){ // wijzigingen eerst lokaal in de wachtrij, dan samenvoegen met de nieuwste versie op GitHub
  const t=lees(SLEUTEL);if(!wacht.length)return;if(!t){$('koppel').hidden=false;return}
  for(let p=0;p<4;p++){const klaar=[...wacht],{sha,w}=await haal(t),n=klaar.reduce(pas,w),b=new TextEncoder().encode(JSON.stringify(n,null,1));
-  const r=await fetch(API,{method:'PUT',headers:kop_(t),body:JSON.stringify({message:'Au cinéma!: verlanglijst',branch:'main',sha,content:btoa(Array.from(b,c=>String.fromCharCode(c)).join(''))})});
+  const r=await fetch(API,{method:'PUT',headers:kop_(t),body:JSON.stringify({message:'Au cinéma!: verlanglijst en keuzes',branch:'main',sha,content:btoa(Array.from(b,c=>String.fromCharCode(c)).join(''))})});
   if(r.status===409||r.status===422){await new Promise(z=>setTimeout(z,600*(p+1)));continue}
   if(!r.ok)throw r.status;basis=n;wacht=wacht.slice(klaar.length);zet('aucinema-wacht',wacht.length?JSON.stringify(wacht):'');if(!wacht.length)return true}
  throw 409}
-const meld=(t,o)=>{$('meld').textContent=t;if(o){const b=document.createElement('button');b.type='button';b.textContent='ongedaan maken';b.onclick=()=>wijzig(o.t,!o.aan);$('meld').append(' ',b)}};
+const meld=(t,o)=>{$('meld').textContent=t;if(o){const b=document.createElement('button');b.type='button';b.textContent='ongedaan maken';b.onclick=o;$('meld').append(' ',b)}};
 const stuur=()=>bewaart=(bewaart||Promise.resolve()).then(bewaar).then(ok=>{if(ok)$('koppel').hidden=true;return ok}).catch(e=>{
  if(e===401||e===403||e===404){$('koppel').hidden=false;meld('GitHub weigert het token. Controleer of het schrijfrechten heeft op de repo filmlog. Je wijziging blijft hier bewaard.')}
  else meld('Nog niet opgeslagen. Je wijziging blijft op dit apparaat bewaard en gaat mee zodra er verbinding is.')});
-function wijzig(t,aan){const o={t,aan,d:nu().slice(0,10)};wacht.push(o);zet('aucinema-wacht',JSON.stringify(wacht));merk();draw();wensen();zoek();
- meld(aan?`${t} staat op je verlanglijst.`:`${t} is van je verlanglijst gehaald.`,o);stuur()}
+function doe(o){wacht.push({...o,d:nu().slice(0,10)});zet('aucinema-wacht',JSON.stringify(wacht));merk();draw();wensen();zoek();stuur()}
+function wijzig(t,aan){doe({t,aan});meld(aan?`${t} staat op je verlanglijst.`:`${t} is van je verlanglijst gehaald.`,()=>wijzig(t,!aan))}
+const oud=new Set(); // stond op de verlanglijst toen je hem wegklikte: komt bij ongedaan maken terug
+function klikWeg(f){const w=f.wish,weg=!f.uit;meld('');
+ if(weg){if(w)oud.add(f);net.add(f);open=-1;doe({t:f.title,uit:true,y:f.year||undefined});if(w)meld(`${f.title} wordt niet meer getoond.`,()=>{if(f.uit)klikWeg(f)})}
+ else{net.delete(f);doe(oud.delete(f)?{t:f.title,aan:true}:{t:f.title,uit:false})}}
 function keuzes(){const v=$('titel').value.trim(),q=plat(v),n=norm(v);if(q.length<2){$('keuzes').innerHTML='';return}
  const l=D.films.map((f,i)=>({f,i,s:komend(f)[0]})).filter(x=>x.s&&plat(x.f.title).includes(q)).sort((a,b)=>plat(b.f.title).startsWith(q)-plat(a.f.title).startsWith(q)).slice(0,6);
  const al=W.films.some(x=>norm(x.t)===n),g=gezien.get(n),exact=l.some(x=>norm(x.f.title)===n);
@@ -219,7 +231,7 @@ $('titel').oninput=keuzes;
 $('keuzes').onclick=e=>{const b=e.target.closest('button[data-i]');if(b&&!b.disabled)klaar(D.films[+b.dataset.i].title)};
 $('toevoegen').onsubmit=e=>{e.preventDefault();const v=$('titel').value.trim(),n=norm(v);if(n.length<1)return;if(W.films.some(x=>norm(x.t)===n)){keuzes();return}klaar(D.films.find(f=>norm(f.title)===n)?.title||v[0].toUpperCase()+v.slice(1))};
 $('koppel').onsubmit=e=>{e.preventDefault();const t=$('github-token').value.trim();if(!t)return;zet(SLEUTEL,t);$('github-token').value='';meld('Koppelen…');stuur().then(ok=>{if(ok)meld('Gekoppeld. Je verlanglijst is bijgewerkt.')})};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-wens],[data-weg]');if(!b)return;if(b.dataset.weg)wijzig(b.dataset.weg,false);else{const f=D.films[+b.dataset.wens];wijzig(f.title,!f.wish)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wens],[data-weg],[data-uit]');if(!b)return;if(b.dataset.uit){const f=D.films[+b.dataset.uit],l=b.closest('#lijst');klikWeg(f);if(l)l.querySelector(`[data-uit="${b.dataset.uit}"]`)?.focus({preventScroll:true})}else if(b.dataset.weg)wijzig(b.dataset.weg,false);else{const f=D.films[+b.dataset.wens];wijzig(f.title,!f.wish)}});
 addEventListener('online',()=>{if(wacht.length)stuur()});
 async function laadWens(){
  const t=EIGEN&&lees(SLEUTEL);let w=null;
@@ -228,10 +240,12 @@ async function laadWens(){
  if(w)basis=w;
  if(EIGEN)try{const r=await fetch('../data/films.json',{cache:'no-cache'});if(r.ok)for(const g of await r.json())gezien.set(norm(g.title),{d:g.watchDate||'',y:+String(g.year||'').slice(0,4)})}catch{}
  D.films=D.films.filter(f=>{const g=gezien.get(norm(f.title));return!g||f.year&&g.y&&Math.abs(f.year-g.y)>2}); // net gelogd: meteen weg
- open=-1;merk();draw();wensen();zoek();if(wacht.length&&t)stuur()}
+ open=-1;net.clear();merk();draw();wensen();zoek();if(wacht.length&&t)stuur()}
 function wensen(){
+ const u=D.films.map((f,i)=>({f,i})).filter(x=>x.f.uit&&komend(x.f).length).sort((a,b)=>plat(a.f.title)<plat(b.f.title)?-1:1);
+ $('uit').hidden=!EIGEN||!u.length;$('uitrij').innerHTML=u.map(({f,i})=>`<div class="niet"><span>${esc(f.title)}</span><button data-uit="${i}" aria-label="${esc(f.title)} weer tonen">weer tonen</button></div>`).join('');
  const thuis=new Set(D.venues.filter(v=>v.home).map(v=>v.id)),V=Object.fromEntries(D.venues.map(v=>[v.id,v]));
- const l=D.films.map((f,i)=>{if(!f.wish)return;const s=komend(f),e=s.find(x=>thuis.has(x.v))||s[0];return e&&{f,i,e,h:thuis.has(e.v)}}).filter(Boolean).sort((a,b)=>b.h-a.h||(a.e.t<b.e.t?-1:1));
+ const l=D.films.map((f,i)=>{if(!f.wish||f.uit)return;const s=komend(f),e=s.find(x=>thuis.has(x.v))||s[0];return e&&{f,i,e,h:thuis.has(e.v)}}).filter(Boolean).sort((a,b)=>b.h-a.h||(a.e.t<b.e.t?-1:1));
  const er=new Set(l.map(x=>norm(x.f.title))),niet=W.films.filter(w=>!er.has(norm(w.t))&&!gezien.has(norm(w.t)));
  $('wensen').hidden=!EIGEN&&!l.length;
  $('wensrij').innerHTML=l.map(({f,i,e})=>`<button data-f="${i}" aria-expanded="${i===open}">${poster(f)}<b>${esc(f.title)}</b>${esc(kort(e.t.slice(0,10)))}, ${esc((V[e.v].short||'').replace(/\u00ad/g,''))}</button>`).join('');
@@ -244,7 +258,7 @@ function zoek(){const q=plat($('zoek').value.trim());if(!D||q.length<2){$('gevon
  const l=D.films.filter(f=>plat(f.title+' '+(f.dir||'')).includes(q)&&komend(f).length);
  $('gevonden').innerHTML=l.slice(0,8).map(vind).join('')+(l.length>8?`<p class="msg">En nog ${l.length-8} films. Typ iets meer om te verfijnen.</p>`:'')||'<p class="msg">Niets gevonden.</p>'}
 $('zoek').oninput=zoek;
-$('strip').onclick=e=>{const b=e.target.closest('button');if(!b)return;off=Math.round((dag(b.dataset.t)-dag(nu().slice(0,10)))/864e5);draw();$('lijst').scrollIntoView();top_()};
+$('strip').onclick=e=>{const b=e.target.closest('button');if(!b)return;net.clear();off=Math.round((dag(b.dataset.t)-dag(nu().slice(0,10)))/864e5);draw();$('lijst').scrollIntoView();top_()};
 document.querySelector('.filters').addEventListener('change',e=>{const i=e.target.id;if(!/^[vs]-/.test(i))return;
  const ids=i[0]==='v'?[i.slice(2)]:D.venues.filter(v=>!v.home&&v.city===i.slice(2)).map(v=>v.id);
  st.aan=st.aan.filter(x=>!ids.includes(x));if(e.target.checked)st.aan.push(...ids);save();filters();draw();$(i)?.focus()});
@@ -254,7 +268,7 @@ let geladen=0;
 const laad=()=>fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;geladen=Date.now();
  const ids=d.venues.map(v=>v.id);st.aan=Array.isArray(st.aan)?st.aan.filter(x=>ids.includes(x)):d.venues.filter(v=>v.home).map(v=>v.id);
  $('stand').textContent=Date.now()-new Date(d.updated)>10*864e5?'Let op: programma van '+kort(d.updated.slice(0,10)):'';
- open=-1;merk();filters();draw();wensen();zoek();laadWens()}).catch(()=>{if(!D)$('stand').textContent='Het programma kon niet laden. Ververs de pagina.'});
+ open=-1;net.clear();merk();filters();draw();wensen();zoek();laadWens()}).catch(()=>{if(!D)$('stand').textContent='Het programma kon niet laden. Ververs de pagina.'});
 laad();
 // weer geopend vanaf het beginscherm: dag en programma verversen
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-geladen>18e5)laad()});
