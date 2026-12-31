@@ -3651,5 +3651,20 @@
     "myRating": 6,
     "id": "c6cc7131-aabc-4f4a-88d8-0c6a8c36029d",
     "updatedAt": "2026-12-27T13:09:52.420Z"
+  },
+  {
+    "readDate": "2026-12-31",
+    "title": "Damascus Station",
+    "author": "David McCloskey",
+    "openLibraryKey": "/works/OL25774136W",
+    "publishYear": "2021",
+    "coverURL": "https://covers.openlibrary.org/b/id/13854242-M.jpg",
+    "description": "\"A CIA officer and his recruit arrive in war-ravaged Damascus to hunt for a killer. CIA case officer Sam Joseph is dispatched to Paris to recruit Syrian Palace official Mariam Haddad. The two fall into a forbidden relationship, supercharging Haddad's recruitment and creating unspeakable danger when they enter Damascus to find the man responsible for the disappearance of an American spy. But the cat-and-mouse chase for the killer soon leads to a trail of high-profile assassinations and the discovery of a dark secret at the heart of the Syrian regime, bringing the pair under the all-seeing eyes of Assad's spycatcher, Ali Hassan, and his brother Rustum, the head of the feared Republican Guard. Set against the backdrop of a Syria pulsing with fear and rebellion, Damascus Station is a gripping thriller that offers a textured portrayal of espionage, love, loyalty, and betrayal in one of the most difficult CIA assignments on the planet\"--",
+    "subjects": "American literature, Assassination, Fiction, History, United States. Central Intelligence Agency",
+    "numberOfPages": 426,
+    "myReview": null,
+    "myRating": 8,
+    "id": "4f9ff24c-037b-4d97-bdee-3f3e4fcbc26f",
+    "updatedAt": "2026-12-31T11:07:47.134Z"
   }
 ]
